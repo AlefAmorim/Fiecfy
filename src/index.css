@@ -1,1 +1,25 @@
 @import "tailwindcss";
+
+body{
+  overflow-y: hidden;
+}
+
+input{
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+@theme{
+  --animate-fadeIn: fadein .6s ease-in;
+
+  @keyframes fadein {
+    from{
+      /* opacity: 0; */
+      transform: translateX(-500px);
+    }
+    to{
+      opacity: 100;
+      transform: translateX(0);
+    }
+  }
+}
