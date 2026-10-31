@@ -1,0 +1,24 @@
+const cards = {
+  default: `flex-none w-40 p-2 hover:bg-zinc-600/30 font-medium text-zinc-100 rounded-sm`,
+  playlist: `flex gap-3  h-full items-center bg-zinc-500  font-semibold text-zinc-100 rounded-sm hover:scale-102`,
+};
+
+function Card({ children, title, img, alt, cardStyle = "default" }) {
+  return cardStyle === "default" ? (
+    <div className={cards.default}>
+      {children || (
+        <div>
+          <img className="rounded-sm" src={img} alt={alt} />
+          <h3 className="text-balance">{title}</h3>
+        </div>
+      )}
+    </div>
+  ) : (
+    <div className={cards.playlist}>
+      <img className="rounded-md w-20 " src={img} alt={alt} />
+      <h3 className="text-balance">{title}</h3>
+    </div>
+  );
+}
+
+export default Card;

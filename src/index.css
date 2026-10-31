@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 @import "tailwindcss";
 
 body{
@@ -10,6 +11,8 @@ input{
 }
 
 @theme{
+  --font-default:"Plus Jakarta Sans", sans-serif;
+  --font-default2:"DM Sans", sans-serif;
   --animate-fadeIn: fadein .6s ease-in;
 
   @keyframes fadein {

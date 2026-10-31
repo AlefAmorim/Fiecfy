@@ -7,14 +7,15 @@ function Footer({ items }) {
     <footer className="w-full h-dvh p-3 flex flex-col gap-10">
       <section>
         <section className="flex flex-col gap-10">
-          {items.map((item) => (
-            <div>
+          {items.map((item, itIdx) => (
+            <div key={itIdx+1}>
               <span className="text-zinc-200 font-semibold ">{item.title}</span>
               <ul
                 className={`flex ${item.direction || "flex-col"} gap-2 text-zinc-400`}
+                key={itIdx}
               >
-                {item.links.map((link) => (
-                  <li>
+                {item.links.map((link, linkIdx) => (
+                  <li key={linkIdx}>
                     <NavLink
                       className="hover:text-zinc-100 hover:underline"
                       to={link.to}

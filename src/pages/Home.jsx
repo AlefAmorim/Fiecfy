@@ -1,7 +1,9 @@
 import Footer from "../components/Footer";
 import { IoLogoInstagram, IoLogoFacebook } from "react-icons/io5";
 import { RiTwitterXLine } from "react-icons/ri";
-
+import { artistas, trends } from "../mockData/playlists";
+import Card from "../components/Card";
+import ContainerScroll from "../components/ContainerScroll";
 
 const itemsFooter = [
   {
@@ -57,7 +59,7 @@ const itemsFooter = [
     ],
   },
   {
-    direction:"row",
+    direction: "row",
     links: [
       {
         to: "/Individual",
@@ -89,8 +91,39 @@ const itemsFooter = [
 
 function Home() {
   return (
-    <section className="min-h-dvh overflow-y-scroll">
+    <section className="overflow-y-auto">
+      <section className="pt-3">
+        <h2 className=" w-full h-full pl-2 font-semibold text-zinc-200">
+          Trending Songs
+        </h2>
+        {/* Trends */}
+        <ContainerScroll hasScrollButtons={true}>
+          {trends.map((trend, idx) => (
+            <Card
+              alt={trend.alt}
+              img={trend.image}
+              title={trend.title}
+              key={idx}
+            />
+          ))}
+        </ContainerScroll>
+      </section>
       <section>
+        <h2 className=" w-full h-full pl-2 font-semibold text-zinc-200">
+          Popular Artists
+        </h2>
+        <ContainerScroll hasScrollButtons={true}>
+          {
+            artistas.map((artista, idx) => (
+              <Card
+              alt={artista.alt}
+              img={artista.image}
+              title={artista.title}
+              key={idx}
+            />
+            ))
+          }
+        </ContainerScroll>
       </section>
       <Footer items={itemsFooter} />
     </section>

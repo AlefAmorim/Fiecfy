@@ -36,9 +36,9 @@ const linksTop = {
 
 function Layout() {
   return (
-    <main >
+    <main className=" bg-[#141414]">
       <Navbar links={linksTop} hamburguer={true}  position="TOP" />
-      <section className=" bg-[#141414]">
+      <section className=" overflow-y-auto">
         <Outlet /> {/* Renderiza a página da rota  */}
       </section>
       <Navbar links={links} position="BOTTOM" />
