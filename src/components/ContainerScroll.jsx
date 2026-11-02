@@ -11,8 +11,7 @@ function ContainerScroll({ children, hasScrollButtons = false }) {
     right: false,
   });
 
-  useEffect(() => {
-    const definirMaxScroll = () => {
+  const definirMaxScroll = () => {
       const { current } = containerRef;
       const { width } = current.getBoundingClientRect();
       const { length } = current.children;
@@ -20,7 +19,23 @@ function ContainerScroll({ children, hasScrollButtons = false }) {
       const maxScrollValue = max / length; // Divide o comprimento do container pela quantidade de elementos
       setMaxWidth(max);
       setMaxScroll(maxScrollValue);
-    };
+    }
+
+  
+
+  useEffect(() => {
+    // const definirMaxScroll = () => {
+    //   const { current } = containerRef;
+    //   const { width } = current.getBoundingClientRect();
+    //   const { length } = current.children;
+    //   const max = current.scrollWidth - width;
+    //   const maxScrollValue = max / length; // Divide o comprimento do container pela quantidade de elementos
+    //   setMaxWidth(max);
+    //   setMaxScroll(maxScrollValue);
+    // };
+    window.addEventListener("resize", () => {
+     definirMaxScroll();
+    })
     definirMaxScroll();
   }, []);
 

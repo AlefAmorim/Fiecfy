@@ -91,7 +91,7 @@ const itemsFooter = [
 
 function Home() {
   return (
-    <section className="overflow-y-auto">
+    <section className="animate-fadeIn lg:rounded-md bg-[#141414]">
       <section className="pt-3">
         <h2 className=" w-full h-full pl-2 font-semibold text-zinc-200">
           Trending Songs

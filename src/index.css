@@ -2,12 +2,13 @@
 @import "tailwindcss";
 
 body{
-  overflow-y: hidden;
+  /* overflow-y: scroll; */
 }
 
 input{
   -webkit-appearance: none;
   appearance: none;
+  outline:0;
 }
 
 @theme{
@@ -17,12 +18,12 @@ input{
 
   @keyframes fadein {
     from{
-      /* opacity: 0; */
-      transform: translateX(-500px);
+      opacity: 0;
+      /* transform: translateX(200px); */
     }
     to{
       opacity: 100;
-      transform: translateX(0);
+      /* transform: translateX(0); */
     }
   }
 }

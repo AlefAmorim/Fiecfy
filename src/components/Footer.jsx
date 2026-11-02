@@ -2,11 +2,13 @@ import { NavLink } from "react-router";
 import Button from "./Button";
 import { TfiWorld } from "react-icons/tfi";
 
-function Footer({ items }) {
+function Footer({ items, className = ""}) {
   return (
-    <footer className="w-full h-dvh p-3 flex flex-col gap-10">
+    <footer className={`w-full h-full p-3 flex flex-col gap-10 ${className}`}>
+      <hr className="text-zinc-500 h-px" />
+
       <section>
-        <section className="flex flex-col gap-10">
+        <section className="flex flex-col lg:flex-row lg:justify-around gap-10">
           {items.map((item, itIdx) => (
             <div key={itIdx+1}>
               <span className="text-zinc-200 font-semibold ">{item.title}</span>
@@ -30,7 +32,7 @@ function Footer({ items }) {
         </section>
       </section>
       {/* <span className="w-full h-0.5 bg-zinc-400/20"/> */}
-      <hr className="text-zinc-400" />
+      <hr className="text-zinc-500 h-px" />
       <section>
         <section>
           <Button

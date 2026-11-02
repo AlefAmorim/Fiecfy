@@ -18,7 +18,7 @@ function InputLabel({
       <label htmlFor={id} >
         { label }
       </label>
-      <div className={`${className} ${focusClassName}`}>
+      <div className={`${defaultClassName} ${className} ${focusClassName}`}>
         <div className=" bg-red flex items-center">
           {icon}
         </div>
