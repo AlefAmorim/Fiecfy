@@ -1,4 +1,4 @@
-const defaultClass = `w-[120px] p-2 rounded-full  flex justify-center align-center cursor-pointer font-semibold hover:scale-102 transition-colors `;
+const defaultClass = `w-[120px] p-2 rounded-full  flex justify-center items-center align-center cursor-pointer font-semibold hover:scale-102 transition-colors `;
 
 function Button({
   id,
@@ -12,7 +12,7 @@ function Button({
   clickHandler
 }){
   return (
-    <button id={id} name={name}  type={type} value={value} title={title} onClick={clickHandler} className={className}>
+    <button id={id} name={name}  type={type} value={value} title={title} onClick={clickHandler} className={`${defaultClass} ${className}`}>
       { icon }
       { label }
     </button>

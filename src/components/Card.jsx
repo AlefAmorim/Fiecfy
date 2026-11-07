@@ -3,19 +3,19 @@ const cards = {
   playlist: `flex gap-3  h-full items-center bg-zinc-500  font-semibold text-zinc-100 rounded-sm hover:scale-102`,
 };
 
-function Card({ children, title, img, alt, cardStyle = "default" }) {
+function Card({ children, title, img, alt, cardStyle = "default", classImg, className}) {
   return cardStyle === "default" ? (
-    <div className={cards.default}>
+    <div className={`${cards.default} ${className}`}>
       {children || (
         <div>
-          <img className="rounded-sm" src={img} alt={alt} />
+          <img className={`rounded-sm ${classImg}` } src={img} alt={alt} />
           <h3 className="text-balance">{title}</h3>
         </div>
       )}
     </div>
   ) : (
     <div className={cards.playlist}>
-      <img className="rounded-md w-20 " src={img} alt={alt} />
+      <img className={`rounded-md w-20 ${classImg}`} src={img} alt={alt} />
       <h3 className="text-balance">{title}</h3>
     </div>
   );

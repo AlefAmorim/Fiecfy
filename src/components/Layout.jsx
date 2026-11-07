@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from "react-router";
+import { Navigate, NavLink, Outlet, useNavigate } from "react-router";
 import { MdHome } from "react-icons/md";
 import { LuSearch, LuLibrary } from "react-icons/lu";
 import { FaSpotify } from "react-icons/fa";
@@ -9,6 +9,11 @@ import { useEffect, useState } from "react";
 import { FiSearch } from "react-icons/fi";
 import { GoHome, GoHomeFill } from "react-icons/go";
 import { IoFileTrayOutline, IoFileTrayFull } from "react-icons/io5";
+import Button from "./Button";
+import Overlay from "./Overlay";
+import Banner from "./Banner";
+import AsideLeft from "../layout/AsideLeft";
+import AsideRight from "../layout/AsideRight";
 
 const links = [
   { to: "/", label: "Home", icon: <MdHome size={20} /> },
@@ -32,10 +37,10 @@ const linksLg = [
   { to: "/Support", label: "Support" },
   { to: "/Download", label: "Download" },
   { separator: <hr className="w-px h-10 hover:bg-zinc-400 bg-white" /> },
-  { to: "/Login", label: "Log in" },
+  { to: "/SingUp", label: "Sing up" },
   {
-    to: "/SingUp",
-    label: "Sing up",
+    to: "/Login",
+    label: "Log in",
     class:
       "rounded-full bg-zinc-100 text-zinc-800 h-10 p-6 hover:scale-104 hover:text-zinc-800! hover:bg-zinc-300",
   },
@@ -50,6 +55,7 @@ const breaks = {
 function Layout() {
   const [windowWidth, setWindowWidth] = useState(0);
   const [notWidthLg, setNotWidthLg] = useState(false);
+  const navigate = useNavigate();
 
   const verificarBreak = (width) => {
     const isBreak = Object.keys(breaks).some((key) => width >= breaks[key]);
@@ -57,10 +63,12 @@ function Layout() {
     return isBreak;
   };
 
+  
   useEffect(() => {
     const verificarLg = () => {
-      if (windowWidth < breaks.lg) setNotWidthLg(true);
-      else setNotWidthLg(false);
+      setNotWidthLg(windowWidth < breaks.lg);
+      // if (windowWidth < breaks.lg) setNotWidthLg(true);
+      // else setNotWidthLg(false);
     };
 
     window.addEventListener("resize", () => {
@@ -77,8 +85,9 @@ function Layout() {
     verificarLg();
   }, [windowWidth]);
 
+
   return (
-    <div className="bg-zinc-950">
+    <div className="bg-zinc-950 h-dvh flex flex-col justify-between max-h-screen">
       <Header fixed={true} fixed_pos="TOP">
         <div className="flex  gap-3">
           <Logo withName={notWidthLg} />
@@ -131,17 +140,33 @@ function Layout() {
           />
         </div>
       </Header>
-      <main className="bg-zinc-950 lg:p-4">
+      <main className="bg-zinc-950 lg:p-1 flex gap-2">
+        <AsideLeft />
         {/* <section className=" overflow-y-auto"> */}
         <Outlet /> {/* Renderiza a página da rota  */}
         {/* </section> */}
+        <AsideRight />
       </main>
-      <Navbar
-        links={links}
-        className="w-[90dvw]! justify-center m-auto rounded-full bottom-2! gap-5!"
-        position="BOTTOM"
-      />
-
+      {
+        notWidthLg ?
+        <Navbar
+          links={links}
+          className="w-[90dvw]! justify-center m-auto rounded-full bottom-2! gap-5! animate-slideUp"
+          position="BOTTOM"
+        />
+        : (
+          
+          <div className="h-20 p-2">
+            <Banner bannerStyle="2" clickHandle={() => console.log("Ok")} className="p-2 pl-3 pr-4 flex gap-2 justify-between items-center text-white">
+              <div>
+                <h3 className="font-semibold">Preview Fecfy</h3>
+                <p className="text-sm">Sing up to get unlimited songs and podcasts with occasional ads. No credit card needed.</p>
+              </div>  
+              <Button clickHandler={()=> navigate("/SingUp")} className="w-100 h-10 hover:scale-103 flex p-3 items-center font-bold bg-zinc-100 hover:bg-zinc-200 text-sm  text-zinc-800" label="Sign up free"/>
+            </Banner>
+          </div>
+        )
+      }
       {/* <Navbar links={links} className="w-full! justify-around" position="BOTTOM" /> */}
     </div>
   );

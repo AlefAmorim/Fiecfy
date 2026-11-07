@@ -15,15 +15,37 @@ input{
   --font-default:"Plus Jakarta Sans", sans-serif;
   --font-default2:"DM Sans", sans-serif;
   --animate-fadeIn: fadein .6s ease-in;
+  --animate-slideUp: slideup 1s ease-in-out;
+  --animate-slideLeft: slideleft .4s ease-in;
+  --color-primary:#141414;
 
   @keyframes fadein {
     from{
       opacity: 0;
-      /* transform: translateX(200px); */
     }
     to{
       opacity: 100;
-      /* transform: translateX(0); */
+    }
+  }
+
+  @keyframes slideup {
+    from{
+      opacity: 0;
+      transform: translateY(100%);
+    }
+    to{
+      opacity: 100;
+      transform: translateY(0);
+    }
+  }
+  @keyframes slideleft {
+    from{
+      opacity: 0;
+      transform: translateX(100%);
+    }
+    to{
+      opacity: 100;
+      transform: translateX(0);
     }
   }
 }

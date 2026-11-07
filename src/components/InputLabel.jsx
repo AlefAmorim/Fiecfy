@@ -1,4 +1,7 @@
-const defaultClassName = `w-full p-2 h-[50px] rounded-md border-zinc-700 flex placeholder:text-gray placeholder:text-semibold`;
+import { useState } from "react";
+import { VscEye, VscEyeClosed  } from "react-icons/vsc";
+
+const defaultClassName = `w-full flex items-center h-[50px] rounded-md border-zinc-700 flex placeholder:text-gray placeholder:text-semibold`;
 const focusDefaultClassName = `has-focus:shadow-md `;
 
 function InputLabel({
@@ -8,21 +11,32 @@ function InputLabel({
   value,
   icon,
   className = defaultClassName,
+  labelStyle = "",
   focusClassName = focusDefaultClassName,
-  type,
+  type = "test",
   placeholder,
-  changeHandler
+  changeHandler,
+  inputHandler
 }) {
+  const [showPass, setShowPass] = useState(false);
+  
   return (
     <div className="flex flex-col gap-3">
-      <label htmlFor={id} >
+      <label htmlFor={id} className={labelStyle}>
         { label }
       </label>
       <div className={`${defaultClassName} ${className} ${focusClassName}`}>
         <div className=" bg-red flex items-center">
           {icon}
         </div>
-        <input className="w-full outline-0 p-1" type={type} value={value} onChange={changeHandler} name={name} id={id} placeholder={placeholder} />
+        <input className="w-full h-full outline-0 p-2" type={showPass ? "text" : type} value={value} onChange={changeHandler} onInput={inputHandler} name={name} id={id} placeholder={placeholder} />
+        {
+          type === "password" && (
+            <button type="button" className="h-10 w-10 cursor-pointer p-2 rounded-full hover:bg-zinc-400/10" onClick={() => setShowPass(!showPass)}>
+              {showPass ? <VscEyeClosed size={20}/> : <VscEye size={20}/>}
+            </button>
+          )
+        }
       </div>
     </div>
   )
