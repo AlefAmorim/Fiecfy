@@ -25,7 +25,7 @@ const links = [
 const linksNavBar = [
   { to: "/Login", label: "Log in" },
   { to: "/SingUp", label: "Sing up" },
-  { separator: <span className="w-5 h-2 hover:bg-zinc-400 bg-white" /> },
+  { separator: <span key="separator" className="w-5 h-2 hover:bg-zinc-400 bg-white" /> },
   { to: "/Premium", label: "Premium" },
   { to: "/Download", label: "Download" },
   { to: "/Privacy", label: "Privacy" },
@@ -36,7 +36,7 @@ const linksLg = [
   { to: "/Premium", label: "Premium" },
   { to: "/Support", label: "Support" },
   { to: "/Download", label: "Download" },
-  { separator: <hr className="w-px h-10 hover:bg-zinc-400 bg-white" /> },
+  { separator: <hr key="separator" className="w-px h-10 hover:bg-zinc-400 bg-white" /> },
   { to: "/SingUp", label: "Sing up" },
   {
     to: "/Login",
@@ -87,7 +87,7 @@ function Layout() {
 
 
   return (
-    <div className="bg-zinc-950 h-dvh flex flex-col justify-between max-h-screen">
+    <div className="bg-zinc-950 flex flex-col justify-between h-dvh max-h-screen">
       <Header fixed={true} fixed_pos="TOP">
         <div className="flex  gap-3">
           <Logo withName={notWidthLg} />
@@ -140,7 +140,7 @@ function Layout() {
           />
         </div>
       </Header>
-      <main className="bg-zinc-950 lg:p-1 flex gap-2">
+      <main className="bg-zinc-950 lg:p-1 w-full flex gap-2 lg:grid lg:grid-cols-[20%_minmax(60%,1fr)_auto] lg:transition-[grid-template-columns]">
         <AsideLeft />
         {/* <section className=" overflow-y-auto"> */}
         <Outlet /> {/* Renderiza a página da rota  */}
@@ -156,10 +156,10 @@ function Layout() {
         />
         : (
           
-          <div className="h-20 p-2">
+          <div className="m-2">
             <Banner bannerStyle="2" clickHandle={() => console.log("Ok")} className="p-2 pl-3 pr-4 flex gap-2 justify-between items-center text-white">
               <div>
-                <h3 className="font-semibold">Preview Fecfy</h3>
+                <h3 className="font-semibold">Preview Fiecfy</h3>
                 <p className="text-sm">Sing up to get unlimited songs and podcasts with occasional ads. No credit card needed.</p>
               </div>  
               <Button clickHandler={()=> navigate("/SingUp")} className="w-100 h-10 hover:scale-103 flex p-3 items-center font-bold bg-zinc-100 hover:bg-zinc-200 text-sm  text-zinc-800" label="Sign up free"/>

@@ -38,9 +38,9 @@ function AsideLeft() {
       </Header>
       <section className="w-full overflow-scroll h-[35%] flex flex-col gap-3 p-3">
         {
-          cardsAside.map(card => (
+          cardsAside.map((card, idx) => (
 
-          <Card className="w-full bg-zinc-600/20 hover:bg-zinc-600/20! flex flex-col gap-2 p-3 rounded-lg!">
+          <Card key={idx} className="w-full bg-zinc-600/20 hover:bg-zinc-600/20! flex flex-col gap-2 p-3 rounded-lg!">
             <h3 className="font-bold">{card.title}</h3>
             <p className="text-sm mb-3">{card.text}</p>
             <Button

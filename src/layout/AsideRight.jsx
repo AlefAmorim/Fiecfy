@@ -18,7 +18,8 @@ function AsideRight() {
   const navigate = useNavigate();
   const [hidden, setHidden] = useState(false);
   return (
-    <Aside className={`lg:animate-slideLeft justify-center relative p-3 ${hidden?"w-[5%]! hover:w-[6%]!":"w-[30%]!"}`}>
+    // <Aside className={`lg:animate-slideLeft justify-center relative p-3 ${hidden?"w-[5%]! hover:w-[6%]!":"w-[30%]!"}`}>
+    <Aside className={`lg:animate-slideLeft justify-center relative p-3 w-full`/*${hidden?"w-[30%]! ":"w-full!"}`*/}>
       <Button
         className={hidden?painelHiddenBtnStyle:defaultBtnStyle}
         icon={hidden ? <IoIosArrowBack size={30} /> : <LuPanelRightClose size={20} />}
