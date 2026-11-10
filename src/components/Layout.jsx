@@ -87,7 +87,7 @@ function Layout() {
 
 
   return (
-    <div className="bg-zinc-950 flex flex-col justify-between h-dvh max-h-screen">
+    <div className="bg-zinc-950 grid grid-rows-[10%_80%_10%] grid-cols-[100%] justify-between w-screen h-dvh max-h-dvh">
       <Header fixed={true} fixed_pos="TOP">
         <div className="flex  gap-3">
           <Logo withName={notWidthLg} />
@@ -157,7 +157,7 @@ function Layout() {
         : (
           
           <div className="m-2">
-            <Banner bannerStyle="2" clickHandle={() => console.log("Ok")} className="p-2 pl-3 pr-4 flex gap-2 justify-between items-center text-white">
+            <Banner bannerStyle="2" clickHandle={() => console.log("Ok")} className="rounded-md p-2 pl-3 pr-4 flex gap-2 justify-between items-center text-white">
               <div>
                 <h3 className="font-semibold">Preview Fiecfy</h3>
                 <p className="text-sm">Sing up to get unlimited songs and podcasts with occasional ads. No credit card needed.</p>

@@ -92,9 +92,9 @@ const itemsFooter = [
 function Home() {
   return (
     // <section className="animate-fadeIn lg:rounded-md bg-linear-to-t from-primary from-70% to-[#242424] bg-local overflow-y-scroll pl-4 pt-4 pb-4 max-h-[90dvh] lg:max-h-[70dvh]">
-    <section className="animate-fadeIn lg:rounded-md bg-linear-to-t from-primary from-70% to-[#242424] bg-local overflow-y-scroll pl-4 pt-4 pb-4 max-h-[90dvh] lg:max-h-[70dvh]">
+    <section className="animate-fadeIn lg:rounded-md bg-linear-to-t from-primary from-70% to-[#242424] bg-local overflow-y-scroll pl-4 pt-4 pb-4 h-full">
       <section className="pt-3">
-        <h2 className=" w-full h-full pl-2 text-xl font-bold text-zinc-100">
+        <h2 className="w-full h-full pl-2 text-xl font-bold text-zinc-100">
           Trending Songs
         </h2>
         {/* Trends */}
