@@ -156,7 +156,7 @@ function Layout() {
         />
         : (
           
-          <div className="m-2">
+          <div className="m-1">
             <Banner bannerStyle="2" clickHandle={() => console.log("Ok")} className="rounded-md p-2 pl-3 pr-4 flex gap-2 justify-between items-center text-white">
               <div>
                 <h3 className="font-semibold">Preview Fiecfy</h3>

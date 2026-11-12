@@ -21,7 +21,7 @@ function InputLabel({
   const [showPass, setShowPass] = useState(false);
   
   return (
-    <div className="flex flex-col gap-3">
+    <div className="w-full flex flex-col gap-3">
       <label htmlFor={id} className={labelStyle}>
         { label }
       </label>

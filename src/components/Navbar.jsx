@@ -14,7 +14,7 @@ function Navbar({ links, position, hamburguer, className }) {
   return (
     <>
       <nav
-        className={` bg-zinc-950  w-max text-white h-full p-2 font-semibold gap-3 flex items-center ${position ? ` sticky ${positions[position]}` : ""} ${className}`}
+        className={` bg-zinc-950 z-40 w-max text-white h-full p-2 font-semibold gap-3 flex items-center ${position ? ` sticky ${positions[position]}` : ""} ${className}`}
       >
         {hamburguer ? (
           <div className="w-full relative animate-fadeIn">
@@ -53,7 +53,7 @@ function Navbar({ links, position, hamburguer, className }) {
         hamburguer && (
           // createPortal(
           <aside
-            className={`fixed right-0 font-semibold z-40 flex flex-col p-5 gap-2 top-0 w-screen h-screen bg-zinc-950 text-zinc-200 ${isOpen ? "translate-x-0 opacity-100" : "opacity-0 translate-x-full"} ease-in duration-300`}
+            className={`fixed right-0 font-semibold z-1000 flex flex-col p-5 gap-2 top-0 w-screen h-screen bg-zinc-950 text-zinc-200 ${isOpen ? "translate-x-0 opacity-100" : "opacity-0 translate-x-full"} ease-in duration-300`}
           >
             <div className="flex justify-end">
               <button

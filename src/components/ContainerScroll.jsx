@@ -63,7 +63,7 @@ function ContainerScroll({ children, hasScrollButtons = false }) {
     <div className="relative h-full max-w-dvw flex flex-col group gap-3">
       {/* Container com os botões de scroll */}
       {hasScrollButtons && (
-        <div className="absolute  h-full   w-full flex items-center justify-between pointer-events-none p-2 group">
+        <div className="absolute z-50 h-full   w-full flex items-center justify-between pointer-events-none p-2 group">
           <button
             type="button"
             className={`${classBtnsScroll}`}
