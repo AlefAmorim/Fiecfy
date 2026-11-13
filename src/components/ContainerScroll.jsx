@@ -47,7 +47,7 @@ function ContainerScroll({ children, hasScrollButtons = false }) {
         ? current.scrollLeft - maxScroll
         : current.scrollLeft + maxScroll;
     current.scrollTo({
-      left: pos,
+      left: pos + 100,
       behavior:"smooth"
     });
     if (id === "left" && pos <= 0) {

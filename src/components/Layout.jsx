@@ -1,4 +1,4 @@
-import { Navigate, NavLink, Outlet, useNavigate } from "react-router";
+import { Navigate, NavLink, Outlet, useNavigate, useSearchParams } from "react-router";
 import { MdHome } from "react-icons/md";
 import { LuSearch, LuLibrary } from "react-icons/lu";
 import { FaSpotify } from "react-icons/fa";
@@ -53,6 +53,7 @@ const breaks = {
 };
 
 function Layout() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [windowWidth, setWindowWidth] = useState(0);
   const [notWidthLg, setNotWidthLg] = useState(false);
   const navigate = useNavigate();
@@ -62,6 +63,31 @@ function Layout() {
 
     return isBreak;
   };
+
+  const fetchTerm = async (term, media) => {
+    try {
+      const response = await fetch(`https://itunes.apple.com/search?term=${term.replace(" ", "+")}&media=${media}`);
+      const responseJSON = await response.json();
+      if(!response.ok) throw Error(responseJSON);
+      return responseJSON;
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  const changeHandler = (e) => {
+    navigate("/Search")
+    const { value } = e.target;
+    setTimeout(async () => {
+      setSearchParams({ term: value });
+      // const musics = await fetchTerm(value, "music");
+      // const podcasts = await fetchTerm(value, "podcast");
+      // console.log(`Musics: ${musics}`)
+      // console.log(`Podcasts: ${podcasts}`)
+    }, 800);
+
+    
+  }
 
   
   useEffect(() => {
@@ -108,10 +134,11 @@ function Layout() {
             <div className="h-full items-center hidden lg:flex ">
               <input
                 type="search"
-                name=""
+                name="term"
                 className="p-2 text-sm h-full "
                 placeholder="What do you want to play?"
-                id=""
+                id="term"
+                onChange={changeHandler}
               />
               <span className="w-px bg-zinc-400 h-8" />
               <button className="hover:text-white p-3 cursor-pointer">

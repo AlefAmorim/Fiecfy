@@ -4,6 +4,9 @@ import { RiTwitterXLine } from "react-icons/ri";
 import { artistas, trends } from "../mockData/playlists";
 import Card from "../components/Card";
 import ContainerScroll from "../components/ContainerScroll";
+import SkeletonMusic from "../components/Skeletons/SkeletonMusic";
+import { useState } from "react";
+import SkeletonArtist from "../components/Skeletons/SkeletonArtist";
 
 const itemsFooter = [
   {
@@ -90,6 +93,7 @@ const itemsFooter = [
 ];
 
 function Home() {
+  const [loading, setLoading] = useState(true);
   return (
     // <section className="animate-fadeIn lg:rounded-md bg-linear-to-t from-primary from-70% to-[#242424] bg-local overflow-y-scroll pl-4 pt-4 pb-4 max-h-[90dvh] lg:max-h-[70dvh]">
     <section className="animate-fadeIn lg:rounded-md bg-linear-to-t from-primary from-70% to-[#242424] bg-local overflow-y-scroll pl-4 pt-4 pb-4 h-full">
@@ -99,7 +103,10 @@ function Home() {
         </h2>
         {/* Trends */}
         <ContainerScroll hasScrollButtons={true}>
-          {trends.map((trend, idx) => (
+          {loading 
+          ?
+          <SkeletonMusic />
+          :trends.map((trend, idx) => (
             <Card
               alt={trend.alt}
               img={trend.image}
@@ -115,6 +122,10 @@ function Home() {
         </h2>
         <ContainerScroll hasScrollButtons={true}>
           {
+            loading 
+          ?
+          <SkeletonArtist />
+          :
             artistas.map((artista, idx) => (
               <Card
               alt={artista.alt}
