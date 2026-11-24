@@ -1,16 +1,13 @@
-import { api } from "./api";
+import api from "./api";
 
-export async function upload(foto) {
+export async function upload(form) {
     try {
-        console.log(foto)
-        const response = await api.post("/users/upload", {profile_pic:foto}, {
-            headers:{
-                Authorization: `Bearer ${localStorage.getItem("tkn")}`
-            }
-        })
+        // console.log(profile_pic)
+        const response = await api.post("/users/upload", form);
         const { data } =  response;
         return data;
     } catch (error) {
-        throw error;
+        const { data } = error.response;
+        return data;
     }
 }
