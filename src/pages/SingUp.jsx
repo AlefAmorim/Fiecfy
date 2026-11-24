@@ -2,14 +2,16 @@ import { useNavigate } from "react-router";
 import Button from "../components/Button";
 import InputLabel from "../components/InputLabel";
 import Logo from "../components/Logo";
-import {  useState } from "react";
+import { useEffect, useState } from "react";
 import { MdCheck } from "react-icons/md";
 import { verifyPassword } from "../utils/verifypassword";
+import { register } from "../services/apiAuth";
+import { notify } from "../utils/alert";
 
 const passConditions = [
   "1 letter upper and lower case",
   "1 number and a special character (example: #@!?&*)",
-  "8 characteres",
+  "Mínimum 8 characteres",
 ];
 
 function SingUp() {
@@ -19,11 +21,40 @@ function SingUp() {
     1: false,
     2: false,
   });
+  const [loading, setLoading] = useState(false);
+  const [disabled, setDisabled] = useState(true);
   const [form, setForm] = useState({
     name: "",
     email: "",
     password: "",
   });
+
+  const singUp = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setDisabled(true);
+    try {
+      const response = await register(form);
+      notify("success", "Cadastro efetuado com sucesso!");
+      navigate("/Login");
+    } catch (error) {
+      notify("error", error.message);
+    } finally {
+      setLoading(false);
+      setDisabled(false);
+    }
+  };
+
+  
+  useEffect(()=> {
+    const validar = () => {
+      const invalidos = Object.keys(form).filter((key) => !form[key].trim());
+      const dontPass = Object.keys(conditionsPass).filter((key) => !conditionsPass[key]);
+      if (invalidos.length || dontPass.length) setDisabled(true);
+      else setDisabled(false);
+    };
+    validar();
+  }, [form]);
 
   const verify = (e) => {
     const { value } = e.target;
@@ -36,14 +67,6 @@ function SingUp() {
     setForm({ ...form, [name]: value });
   };
 
-  // useEffect(()=>{
-  //   console.log(conditionsPass)
-  // }, [conditionsPass]);
-
-  // useEffect(()=>{
-  //   console.log(form)
-  // }, [form]);
-
   return (
     <section className="min-h-screen bg-[#242424] flex flex-col items-center gap-5 justify-center p-5">
       <div className="flex justify-center flex-col items-center gap-3">
@@ -53,11 +76,12 @@ function SingUp() {
         </h1>
       </div>
       <div>
-        <form method="post" className="flex flex-col gap-5">
+        <form method="post" onSubmit={singUp} className="flex flex-col gap-5">
           <InputLabel
             label="Nome"
-            id="nome"
-            name="nome"
+            id="name"
+            required={true}
+            name="name"
             labelStyle="text-white font-bold"
             className="text-white border-2 border-white! rounded-sm!"
             placeholder="You user name"
@@ -68,6 +92,7 @@ function SingUp() {
             label="Email"
             id="email"
             name="email"
+            required={true}
             labelStyle="text-white font-bold"
             className="text-white border-2 border-white! rounded-sm!"
             placeholder="youremail@example.com"
@@ -79,6 +104,7 @@ function SingUp() {
               label="Password"
               id="password"
               name="password"
+              required={true}
               labelStyle="text-white font-bold"
               className="text-white border-2 border-white! rounded-sm!"
               placeholder="********"
@@ -96,7 +122,10 @@ function SingUp() {
                     <span
                       className={`w-5 h-5 flex justify-center items-center rounded-full transition-colors ${conditionsPass[idx] ? "bg-green-500 text-zinc-950" : "border border-zinc-400"}`}
                     >
-                    <MdCheck size={15} className={`transition-transform ${conditionsPass[idx]? "scale-100":"scale-0"}`}/>
+                      <MdCheck
+                        size={15}
+                        className={`transition-transform ${conditionsPass[idx] ? "scale-100" : "scale-0"}`}
+                      />
                     </span>
                   }
                   {condition}
@@ -106,6 +135,8 @@ function SingUp() {
           </div>
 
           <Button
+            disabled={disabled}
+            loading={loading}
             id="signup"
             name="signup"
             title="Signup"

@@ -17,6 +17,7 @@ input{
   --animate-fadeIn: fadein .6s ease-in;
   --animate-slideUp: slideup 1s ease-in-out;
   --animate-slideLeft: slideleft .4s ease-in;
+  --animate-rotate: rotate 1s linear infinite;
   --color-primary:#141414;
 
   @keyframes fadein {
@@ -46,6 +47,11 @@ input{
     to{
       opacity: 100;
       transform: translateX(0);
+    }
+  }
+  @keyframes rotate {
+    to{
+      transform: rotate(360deg);
     }
   }
 }
