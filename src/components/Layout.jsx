@@ -14,6 +14,8 @@ import Overlay from "./Overlay";
 import Banner from "./Banner";
 import AsideLeft from "../layout/AsideLeft";
 import AsideRight from "../layout/AsideRight";
+import { Toaster } from "sonner";
+import HeaderLayout from "../layout/HeaderLayout";
 
 const links = [
   { to: "/", label: "Home", icon: <MdHome size={20} /> },
@@ -75,20 +77,6 @@ function Layout() {
     }
   }
 
-  const changeHandler = (e) => {
-    navigate("/Search")
-    const { value } = e.target;
-    setTimeout(async () => {
-      setSearchParams({ term: value });
-      // const musics = await fetchTerm(value, "music");
-      // const podcasts = await fetchTerm(value, "podcast");
-      // console.log(`Musics: ${musics}`)
-      // console.log(`Podcasts: ${podcasts}`)
-    }, 800);
-
-    
-  }
-
   
   useEffect(() => {
     const verificarLg = () => {
@@ -114,59 +102,11 @@ function Layout() {
 
   return (
     <div className="bg-zinc-950 grid grid-rows-[10%_80%_10%] grid-cols-[100%] justify-between w-screen h-dvh max-h-dvh">
-      <Header fixed={true} fixed_pos="TOP">
-        <div className="flex  gap-3">
-          <Logo withName={notWidthLg} />
-          <button className="p-3 bg-[#242424] scale-0 md:scale-100 md:animate-fadeIn trasnition-all  rounded-full ">
-            <NavLink
-              to="/"
-              className="flex justify-center items-center hover:scale-102 h-full w-full text-white bg-red"
-            >
-              {({ isActive }) =>
-                isActive ? <GoHomeFill size={25} /> : <GoHome size={25} />
-              }
-            </NavLink>
-          </button>
-          <div className="scale-0 md:animate-fadeIn md:scale-100 w-max flex bg-[#242424] h-max rounded-full has-focus:border-2 has-focus:border-white transition-all cursor-pointer font-semibold items-center md:p-3 lg:p-0 hover:bg-[#2c2c2c] hover:border hover:border-zinc-400 group">
-            <div className=" lg:p-3 pr-0 text-zinc-400 group-hover:text-white">
-              <FiSearch size={25} />
-            </div>
-            <div className="h-full items-center hidden lg:flex ">
-              <input
-                type="search"
-                name="term"
-                className="p-2 text-sm h-full "
-                placeholder="What do you want to play?"
-                id="term"
-                onChange={changeHandler}
-              />
-              <span className="w-px bg-zinc-400 h-8" />
-              <button className="hover:text-white p-3 cursor-pointer">
-                <NavLink
-                  to="/Search"
-                  className="flex justify-center items-center hover:scale-102 h-full w-full text-white bg-red"
-                >
-                  {({ isActive }) =>
-                    isActive ? (
-                      <IoFileTrayFull size={25} />
-                    ) : (
-                      <IoFileTrayOutline size={25} />
-                    )
-                  }
-                </NavLink>
-              </button>
-            </div>
-          </div>
-        </div>
-        {/* <InputLabel icon={<FiSearch size={20}/>} placeholder="What do you want to play?" className="bg-zinc-600! font-medium rounded-full!"/> */}
-        <div>
-          <Navbar
-            links={notWidthLg ? linksNavBar : linksLg}
-            hamburguer={notWidthLg}
-            position="TOP"
-          />
-        </div>
-      </Header>
+      <HeaderLayout
+        linksLg={linksLg}
+        linksNavBar={linksNavBar}
+        notWidthLg={notWidthLg}
+      />
       <main className="bg-zinc-950 lg:p-1 w-full flex gap-2 lg:grid lg:grid-cols-[20%_minmax(60%,1fr)_auto] lg:transition-[grid-template-columns]">
         <AsideLeft />
         {/* <section className=" overflow-y-auto"> */}

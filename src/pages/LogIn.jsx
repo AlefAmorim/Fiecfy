@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Logo from "../components/Logo";
 import InputLabel from "../components/InputLabel";
 import CheckboxCircle from "../components/CheckboxCircle";
@@ -7,8 +7,10 @@ import { NavLink, useNavigate } from "react-router";
 import { login } from "../services/apiAuth";
 import { notify } from "../utils/alert";
 import { Toaster } from "sonner";
+import UserContext from "../contexts/UserContext";
 function LogIn() {
   const navigate = useNavigate();
+  const { setUser } = useContext(UserContext);
   // const [errors, setErros] = useState(null);
   const [form, setForm] = useState({
     name: "",
@@ -22,9 +24,10 @@ function LogIn() {
     setLoading(true);
     e.preventDefault();
     try {
-      const data = await login(form);
-      console.log(data);
-      localStorage.setItem("tkn", data.tkn);
+      const response = await login(form);
+      console.log(response);
+      setUser(response.data)
+      localStorage.setItem("tkn", response.tkn);
       notify("success", "Login efetuado com sucesso!");
       navigate("/");
     } catch (error) {
@@ -126,7 +129,6 @@ function LogIn() {
           Sign up
         </button>
       </div>
-      <Toaster />
     </section>
   );
 }
