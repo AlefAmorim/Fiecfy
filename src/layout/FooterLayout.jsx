@@ -14,7 +14,7 @@ function FooterLayout({
   const { user } = useContext(UserContext);
 
     return (
-      <div className="relative flex justify-center">
+      <div className="w-full relative h-full flex justify-center">
         {notWidthLg &&
         <Navbar
           links={links}

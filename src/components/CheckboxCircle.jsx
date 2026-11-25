@@ -10,13 +10,14 @@ function CheckboxCircle({
   icon,
   className = defaultClassName,
   checkedClassName = "",
+  inputClassname = "",
   labelStyle = "",
   checkHandler
 }){
   return (
     <div className="flex gap-2">
       <div className={`${defaultClassName} ${checkedStyle} ${checkedClassName} ${className}`}>
-        <input type="checkbox" className="w-full h-full  border-none rounded-full z-10 cursor-pointer" id={id} name={name} title={title} onChange={checkHandler} checked={checked}/>
+        <input type="checkbox" className={`w-full h-full  border-none rounded-full z-10 cursor-pointer ${inputClassname}`} id={id} name={name} title={title} onChange={checkHandler} checked={checked}/>
         {icon}
       </div>
       <label className={labelStyle} htmlFor={id}>{label}</label>
