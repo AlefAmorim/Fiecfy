@@ -15,9 +15,8 @@ function App() {
     <Router>
       <UserContext value={{ user, setUser }}>
         <Routes>
-          
-            <Route path="SingUp" elemelnt={<SingUp />} />
-            <Route path="LogIn" element={<LogIn />} />
+            <Route path="/SingUp" element={<SingUp />} />
+            <Route path="/LogIn" element={<LogIn />} />
             <Route element={
               <Auth>
                 <Layout />

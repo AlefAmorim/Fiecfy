@@ -16,6 +16,7 @@ import AsideLeft from "../layout/AsideLeft";
 import AsideRight from "../layout/AsideRight";
 import { Toaster } from "sonner";
 import HeaderLayout from "../layout/HeaderLayout";
+import FooterLayout from "../layout/FooterLayout";
 
 const links = [
   { to: "/", label: "Home", icon: <MdHome size={20} /> },
@@ -114,26 +115,7 @@ function Layout() {
         {/* </section> */}
         <AsideRight />
       </main>
-      {
-        notWidthLg ?
-        <Navbar
-          links={links}
-          className="w-[90dvw]! justify-center m-auto rounded-full bottom-2! gap-5! animate-slideUp"
-          position="BOTTOM"
-        />
-        : (
-          
-          <div className="m-1">
-            <Banner bannerStyle="2" clickHandle={() => console.log("Ok")} className="rounded-md p-2 pl-3 pr-4 flex gap-2 justify-between items-center text-white">
-              <div>
-                <h3 className="font-semibold">Preview Fiecfy</h3>
-                <p className="text-sm">Sing up to get unlimited songs and podcasts with occasional ads. No credit card needed.</p>
-              </div>  
-              <Button clickHandler={()=> navigate("/SingUp")} className="w-100 h-10 hover:scale-103 flex p-3 items-center font-bold bg-zinc-100 hover:bg-zinc-200 text-sm  text-zinc-800" label="Sign up free"/>
-            </Banner>
-          </div>
-        )
-      }
+      <FooterLayout links={links} notWidthLg={notWidthLg}/>
       {/* <Navbar links={links} className="w-full! justify-around" position="BOTTOM" /> */}
     </div>
   );
