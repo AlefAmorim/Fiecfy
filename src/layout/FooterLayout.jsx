@@ -2,7 +2,7 @@ import { useNavigate } from "react-router";
 import Navbar from "../components/Navbar";
 import Banner from "../components/Banner";
 import Button from "../components/Button";
-import Player from "../components/Player";
+import Player from "../components/Player/Player";
 import { useContext } from "react";
 import UserContext from "../contexts/UserContext";
 
@@ -27,7 +27,7 @@ function FooterLayout({
           ?
             <Player />
           :
-          (<div className="m-1">
+          (<div className="m-1 w-full">
             <Banner bannerStyle="2" clickHandle={() => navigate("/SingUp")} className="rounded-md p-2 pl-3 pr-4 flex gap-2 justify-between items-center text-white">
               <div>
                 <h3 className="font-semibold">Preview Fiecfy</h3>
