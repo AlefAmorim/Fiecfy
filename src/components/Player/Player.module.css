@@ -1,8 +1,45 @@
-.range::-moz-progress-bar{
-    background-color: red;
-    border-radius: 10px;
+.range {
+    position: relative;
+    appearance: none;
+    -webkit-appearance: none;
+    height: 10px;
+    background-color: #333131;
+    border-radius: 20px;
+    /* transform: rotate(270deg) translate(120px, -125px); */
 }
 
-.range::-webkit-progress-value{
-    background-color: red;
+.range::-moz-range-progress, .range::-webkit-progress-bar{
+    background-color: white;
+    cursor: pointer;
+    width: 100%;
+    height: 100%;
+    border-radius:20px ;
+}
+
+.range::-webkit-slider-runnable-track, .range::-moz-range-track {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+    background-color: #333131;
+}
+
+
+.range::-webkit-slider-thumb, .range::-moz-slider-thumb{
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: transparent;
+    width: 0;
+    height: 0;
+}
+
+/* Circulo onde é feito o direcionamento do range */
+.range::-moz-range-thumb{
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: transparent;
+    width: 0;
+    position: absolute;
+    height: 0;
 }
