@@ -3,6 +3,9 @@ import Button from "../components/Button";
 import { FaPlus } from "react-icons/fa6";
 import Card from "../components/Card";
 import Aside from "../components/Aside";
+import { useContext, useEffect, useState } from "react";
+import UserContext from '../contexts/UserContext';
+import { listPlaylistsUser } from "../services/apiPlaylists";
 
 const btnCardStyle = `
 flex text-zinc-900 w-40! font-bold! text-sm h-max! bg-zinc-100
@@ -26,6 +29,21 @@ const cardsAside = [
 ];
 
 function AsideLeft() {
+  const { user } = useContext(UserContext);
+  const [playlists, setPlaylists] = useState(null);
+
+  
+  useEffect(()=>{
+    const buscarPlaylists = async () => {
+      const data = await listPlaylistsUser();
+  
+      console.log(data)
+      return data;
+    }
+    setPlaylists(buscarPlaylists());
+
+  }, []);
+
   return (
     // <aside className="w-[30%] bg-primary rounded-md">
     <Aside>
@@ -38,6 +56,8 @@ function AsideLeft() {
       </Header>
       <section className="w-full overflow-scroll h-[35%] flex flex-col gap-3 p-3">
         {
+          playlists ? <input/>
+          :
           cardsAside.map((card, idx) => (
 
           <Card key={idx} className="w-full bg-zinc-600/20 hover:bg-zinc-600/20! flex flex-col gap-2 p-3 rounded-lg!">
