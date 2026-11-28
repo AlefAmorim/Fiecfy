@@ -1,20 +1,10 @@
-import { Navigate, NavLink, Outlet, useNavigate, useSearchParams } from "react-router";
+import { Outlet, /*useNavigate, useSearchParams*/ } from "react-router";
 import { MdHome } from "react-icons/md";
 import { LuSearch, LuLibrary } from "react-icons/lu";
 import { FaSpotify } from "react-icons/fa";
-import Navbar from "./Navbar";
-import Header from "./Header";
-import Logo from "./Logo";
 import { useEffect, useState } from "react";
-import { FiSearch } from "react-icons/fi";
-import { GoHome, GoHomeFill } from "react-icons/go";
-import { IoFileTrayOutline, IoFileTrayFull } from "react-icons/io5";
-import Button from "./Button";
-import Overlay from "./Overlay";
-import Banner from "./Banner";
 import AsideLeft from "../layout/AsideLeft";
 import AsideRight from "../layout/AsideRight";
-import { Toaster } from "sonner";
 import HeaderLayout from "../layout/HeaderLayout";
 import FooterLayout from "../layout/FooterLayout";
 
@@ -56,10 +46,10 @@ const breaks = {
 };
 
 function Layout() {
-  const [searchParams, setSearchParams] = useSearchParams();
+  // const [searchParams, setSearchParams] = useSearchParams();
   const [windowWidth, setWindowWidth] = useState(0);
   const [notWidthLg, setNotWidthLg] = useState(false);
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   const verificarBreak = (width) => {
     const isBreak = Object.keys(breaks).some((key) => width >= breaks[key]);
@@ -67,16 +57,16 @@ function Layout() {
     return isBreak;
   };
 
-  const fetchTerm = async (term, media) => {
-    try {
-      const response = await fetch(`https://itunes.apple.com/search?term=${term.replace(" ", "+")}&media=${media}`);
-      const responseJSON = await response.json();
-      if(!response.ok) throw Error(responseJSON);
-      return responseJSON;
-    } catch (error) {
-      console.error(error);
-    }
-  }
+  // const fetchTerm = async (term, media) => {
+  //   try {
+  //     const response = await fetch(`https://itunes.apple.com/search?term=${term.replace(" ", "+")}&media=${media}`);
+  //     const responseJSON = await response.json();
+  //     if(!response.ok) throw Error(responseJSON);
+  //     return responseJSON;
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // }
 
   
   useEffect(() => {
@@ -108,7 +98,7 @@ function Layout() {
         linksNavBar={linksNavBar}
         notWidthLg={notWidthLg}
       />
-      <main className="bg-zinc-950 lg:p-1 w-full flex gap-2 lg:grid lg:grid-cols-[20%_minmax(60%,1fr)_auto] lg:transition-[grid-template-columns]">
+      <main className="bg-zinc-950 lg:p-1 w-full flex gap-2 lg:grid lg:grid-cols-[auto_minmax(60%,1fr)_auto] lg:transition-[grid-template-columns]">
         <AsideLeft />
         {/* <section className=" overflow-y-auto"> */}
         <Outlet /> {/* Renderiza a página da rota  */}

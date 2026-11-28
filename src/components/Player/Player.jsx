@@ -125,7 +125,7 @@ function Player() {
                         <input type="range" name="duration" min={0} onChange={handleDurationChoose} value={audioRef.current?.currentTime} max={audioRef.current?.duration} id="duration" className={`${styles.range} w-full h-full! cursor-pointer`} />
                         <span className='text-white text-sm font-semibold'>{durationTotal}</span>
                     </div>
-                    <audio ref={audioRef} src="https://cdnt-preview.dzcdn.net/api/1/1/7/c/1/0/7c1d95d2fe6ad479f66d912db049df50.mp3?hdnea=exp=1795808033~acl=/api/1/1/7/c/1/0/7c1d95d2fe6ad479f66d912db049df50.mp3*~data=user_id=0,application_id=42~hmac=916ae3338986797cf4f5fea361302aaa48f7363081efc2d78efc001bf9568960"></audio>
+                    <audio ref={audioRef} src="https://cdnt-preview.dzcdn.net/api/1/1/7/c/1/0/7c1d95d2fe6ad479f66d912db049df50.mp3?hdnea=exp=1795820649~acl=/api/1/1/7/c/1/0/7c1d95d2fe6ad479f66d912db049df50.mp3*~data=user_id=0,application_id=42~hmac=d8545b25136ec5f134d840761e55e5989056b04e3dd4a3984c3b7a622fce8485"></audio>
                 </div>
             </div>
             <div>

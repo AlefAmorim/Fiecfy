@@ -5,8 +5,14 @@ import { artistas, trends } from "../mockData/playlists";
 import Card from "../components/Card";
 import ContainerScroll from "../components/ContainerScroll";
 import SkeletonMusic from "../components/Skeletons/SkeletonMusic";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SkeletonArtist from "../components/Skeletons/SkeletonArtist";
+import { listPublicPlaylists } from "../services/apiPlaylists";
+import { notify } from "../utils/alert";
+import getImageUrl from "../utils/getImgUrl";
+import { listArtists } from "../services/apiArtists";
+import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
+import "react-loading-skeleton/dist/skeleton.css";
 
 const itemsFooter = [
   {
@@ -94,6 +100,29 @@ const itemsFooter = [
 
 function Home() {
   const [loading, setLoading] = useState(true);
+  const [playlists, setPlaylists] = useState([]);
+  const [artists, setArtists] = useState([]);
+
+  const fetchArtists = async () => {
+    const [dataArtists] = await listArtists();
+    if (dataArtists.message) notify("error", dataArtists.message);
+    return dataArtists;
+  };
+  const fetchPlaylists = async () => {
+    const [dataPlaylists] = await listPublicPlaylists();
+    if (dataPlaylists.message) notify("error", dataPlaylists.message);
+    return dataPlaylists;
+  };
+
+  useEffect(() => {
+    const fetchDatas = async () => {
+      setPlaylists(await fetchPlaylists());
+      setArtists(await fetchArtists());
+      setLoading(false);
+    };
+    fetchDatas();
+  }, []);
+
   return (
     // <section className="animate-fadeIn lg:rounded-md bg-linear-to-t from-primary from-70% to-[#242424] bg-local overflow-y-scroll pl-4 pt-4 pb-4 max-h-[90dvh] lg:max-h-[70dvh]">
     <section className="animate-fadeIn lg:rounded-md bg-linear-to-t from-primary from-70% to-[#242424] bg-local overflow-y-scroll pl-4 pt-4 pb-4 h-full">
@@ -103,17 +132,18 @@ function Home() {
         </h2>
         {/* Trends */}
         <ContainerScroll hasScrollButtons={true}>
-          {loading 
-          ?
-          <SkeletonMusic />
-          :trends.map((trend, idx) => (
-            <Card
-              alt={trend.alt}
-              img={trend.image}
-              title={trend.title}
-              key={idx}
-            />
-          ))}
+          {loading ? (
+            <SkeletonMusic />
+          ) : (
+            playlists.map((playlist) => (
+              <Card
+                alt={`Cover playlist ${playlist.name}`}
+                img={getImageUrl(playlist.picture_url)}
+                title={playlist.name}
+                key={playlist.id}
+              />
+            ))
+          )}
         </ContainerScroll>
       </section>
       <section>
@@ -121,21 +151,19 @@ function Home() {
           Popular Artists
         </h2>
         <ContainerScroll hasScrollButtons={true}>
-          {
-            loading 
-          ?
-          <SkeletonArtist />
-          :
-            artistas.map((artista, idx) => (
+          {loading ? (
+            <SkeletonArtist />
+          ) : (
+            artists.map((artist) => (
               <Card
-              alt={artista.alt}
-              img={artista.image}
-              title={artista.title}
-              key={idx}
-              classImg="lg:rounded-full!"
-            />
+                alt={`Image artist ${artist.name}`}
+                img={getImageUrl(artist.profile_pic_url)}
+                title={artist.name}
+                key={artist.id}
+                classImg="lg:rounded-full!"
+              />
             ))
-          }
+          )}
         </ContainerScroll>
       </section>
       <Footer items={itemsFooter} />

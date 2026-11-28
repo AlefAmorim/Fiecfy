@@ -25,8 +25,7 @@ function LogIn() {
     e.preventDefault();
     try {
       const response = await login(form);
-      console.log(response);
-      setUser(response.data)
+      setUser(response.data);
       localStorage.setItem("tkn", response.tkn);
       notify("success", "Login efetuado com sucesso!");
       navigate("/");
@@ -66,7 +65,6 @@ function LogIn() {
           method="post"
           className="flex flex-col gap-5"
         >
-
           <InputLabel
             label="Email"
             id="email"
@@ -113,6 +111,7 @@ function LogIn() {
             name="login"
             title="Login"
             disabled={loading}
+            loading={loading}
             label="Login"
             className="w-full bg-green-400 p-3 font-bold!"
           />

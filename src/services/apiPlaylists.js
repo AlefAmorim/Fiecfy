@@ -7,6 +7,18 @@ export async function listPlaylistsUser() {
 
         return data;
     } catch (error) {
-        throw error;
+        const { data } = error.response;
+        return data;
+    }
+}
+
+export async function listPublicPlaylists() {
+    try {
+        const response = await api.get("/playlists/list-public-playlists?limit=20");
+        const { data } = response;
+        return data;
+    } catch (error) {
+        const { data } = error.response;
+        return data;
     }
 }
