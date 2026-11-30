@@ -34,7 +34,7 @@ function Player() {
   const [currentDuration, setCurrentDuration] = useState(`00:00`);
   const [iconVolume, setIconVolume] = useState(null);
   const [songs, setSongs] = useState([]);
-  const [currentSong, setCurrntSong] = useState([]);
+  const [currentSong, setCurrentSong] = useState([]);
   const [volume, setVolume] = useState(50);
   const audioRef = useRef();
   const { playlist } = useContext(PlaylistContext);
@@ -44,10 +44,10 @@ function Player() {
       if (playlist) {
         const { songs } = playlist;
         if (songs.length) {
-          console.log(songs);
-          console.log(playlist);
+          setDurationTotal(formatDuration(songs[0].duration_seconds));
+
           setSongs(songs);
-          setCurrntSong(songs[0]);
+          setCurrentSong(songs[0]);
         }
       }
     };
@@ -57,12 +57,13 @@ function Player() {
   const passSong = (e) => {
     const { id } = e.target;
     const currentSongIndex = songs.indexOf(currentSong);
-    const song =
+    const songIdx =
       id === "forward"
         ? Math.min(currentSongIndex + 1, songs.length - 1)
         : Math.max(currentSongIndex - 1, 0);
-        console.log(song)
-    setCurrntSong(songs[song]);
+    const song = songs[songIdx];
+    setDurationTotal(formatDuration(song.duration_seconds));
+    setCurrentSong(song);
   };
 
   const formatDuration = (durationSeconds) => {
@@ -173,7 +174,7 @@ function Player() {
             onClick={passSong}
             className="cursor-pointer text-zinc-500 h-max p-1 w-max hover:bg-zinc-400/20 rounded-full"
           >
-            <PiCaretLineLeftFill size={25} />
+            <PiCaretLineLeftFill className="pointer-events-none" size={25} />
           </button>
           <button
             type="button"
@@ -189,7 +190,7 @@ function Player() {
             onClick={passSong}
             className="cursor-pointer text-zinc-500 h-max p-1 w-max hover:bg-zinc-400/20 rounded-full"
           >
-            <PiCaretLineRightFill size={25} />
+            <PiCaretLineRightFill className="pointer-events-none" size={25} />
           </button>
         </div>
         <div className="h-full flex gap-5 flex-col">

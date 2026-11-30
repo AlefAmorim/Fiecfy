@@ -164,7 +164,7 @@ function Home() {
                 title={artist.name}
                 key={artist.id}
                 classImg="lg:rounded-full!"
-                onBtnClick={()=> cardClick(artist)}
+                // onBtnClick={()=> cardClick(artist)}
               />
             ))
           )}

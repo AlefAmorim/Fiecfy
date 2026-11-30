@@ -4,6 +4,7 @@ import { upload } from "../services/apiUsers";
 import { notify } from "../utils/alert";
 import InputLabel from "./InputLabel";
 import { PiGooglePhotosLogo } from "react-icons/pi";
+import getImageUrl from "../utils/getImgUrl";
 
 function ProfileArea() {
   const { user, setUser } = useContext(UserContext);
@@ -37,7 +38,7 @@ function ProfileArea() {
       {/* <InputLabel type="file" className="content-[''] text-trasnparent bg-transparent absolute w-full h-full rounded-full " accept="image/png, image/jpg, image/webp, image/jpeg" icon={<PiGooglePhotosLogo className="absolute"/>} inputHandler={handleChangePic}/> */}
       <img
         className="border-3 border-zinc-300/20  hover:bg-gray-100/30 w-full h-full rounded-full"
-        src={user.pic_url}
+        src={getImageUrl(user.pic_url)}
         alt="Profile picture"
       />
     </div>
