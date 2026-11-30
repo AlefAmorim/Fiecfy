@@ -3,8 +3,9 @@ import Navbar from "../components/Navbar";
 import Banner from "../components/Banner";
 import Button from "../components/Button";
 import Player from "../components/Player/Player";
-import { useContext } from "react";
+import { useContext, useEffect, useState } from "react";
 import UserContext from "../contexts/UserContext";
+import PlaylistContext from "../contexts/PlaylistContext";
 
 function FooterLayout({
   links, 

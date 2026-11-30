@@ -8,23 +8,29 @@ import { useContext, useState } from "react";
 import UserContext from "./contexts/UserContext";
 import Auth from "./components/Auth";
 import { Toaster } from "sonner";
+import PlaylistContext from "./contexts/PlaylistContext";
 
 function App() {
   const [user, setUser] = useState(0);
+  const [playlist, setPlaylist] = useState(null);
   return (
     <Router>
       <UserContext value={{ user, setUser }}>
         <Routes>
-            <Route path="/SingUp" element={<SingUp />} />
-            <Route path="/LogIn" element={<LogIn />} />
-            <Route element={
+          <Route path="/SingUp" element={<SingUp />} />
+          <Route path="/LogIn" element={<LogIn />} />
+          <Route
+            element={
               <Auth>
-                <Layout />
-                </Auth>
-                }>
-              <Route path="/" element={<Home />} />
-              <Route path="/Search" element={<Search />} />
-            </Route>
+                <PlaylistContext value={{playlist, setPlaylist}}>
+                  <Layout />
+                </PlaylistContext>
+              </Auth>
+            }
+          >
+            <Route path="/" element={<Home />} />
+            <Route path="/Search" element={<Search />} />
+          </Route>
           {/* </Auth> */}
         </Routes>
       </UserContext>

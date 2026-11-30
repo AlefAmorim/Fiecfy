@@ -5,14 +5,13 @@ import { artistas, trends } from "../mockData/playlists";
 import Card from "../components/Card";
 import ContainerScroll from "../components/ContainerScroll";
 import SkeletonMusic from "../components/Skeletons/SkeletonMusic";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import SkeletonArtist from "../components/Skeletons/SkeletonArtist";
 import { listPublicPlaylists } from "../services/apiPlaylists";
 import { notify } from "../utils/alert";
 import getImageUrl from "../utils/getImgUrl";
 import { listArtists } from "../services/apiArtists";
-import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
-import "react-loading-skeleton/dist/skeleton.css";
+import PlaylistContext from "../contexts/PlaylistContext";
 
 const itemsFooter = [
   {
@@ -102,6 +101,7 @@ function Home() {
   const [loading, setLoading] = useState(true);
   const [playlists, setPlaylists] = useState([]);
   const [artists, setArtists] = useState([]);
+  const { setPlaylist } = useContext(PlaylistContext);
 
   const fetchArtists = async () => {
     const [dataArtists] = await listArtists();
@@ -113,6 +113,8 @@ function Home() {
     if (dataPlaylists.message) notify("error", dataPlaylists.message);
     return dataPlaylists;
   };
+
+  const cardClick = (playlist) => setPlaylist(playlist);
 
   useEffect(() => {
     const fetchDatas = async () => {
@@ -141,6 +143,7 @@ function Home() {
                 img={getImageUrl(playlist.picture_url)}
                 title={playlist.name}
                 key={playlist.id}
+                onBtnClick={()=> cardClick(playlist)}
               />
             ))
           )}
@@ -161,6 +164,7 @@ function Home() {
                 title={artist.name}
                 key={artist.id}
                 classImg="lg:rounded-full!"
+                onBtnClick={()=> cardClick(artist)}
               />
             ))
           )}
