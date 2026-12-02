@@ -5,8 +5,10 @@ import { notify } from "../utils/alert";
 import InputLabel from "./InputLabel";
 import { PiGooglePhotosLogo } from "react-icons/pi";
 import getImageUrl from "../utils/getImgUrl";
+import { useNavigate } from "react-router";
 
 function ProfileArea() {
+  const navigate = useNavigate();
   const { user, setUser } = useContext(UserContext);
   const handleChangePic = async (e) => {
     e.preventDefault();
@@ -34,7 +36,7 @@ function ProfileArea() {
     //         <img className="w-full h-full rounded-full" src={user.pic_url} alt="Profile picture" />
     //     </div>
     // </div>
-    <div className="w-14 h-14 relative flex p-1">
+    <div className="w-14 h-14 relative flex p-1" onClick={()=> navigate("/Profile")}>
       {/* <InputLabel type="file" className="content-[''] text-trasnparent bg-transparent absolute w-full h-full rounded-full " accept="image/png, image/jpg, image/webp, image/jpeg" icon={<PiGooglePhotosLogo className="absolute"/>} inputHandler={handleChangePic}/> */}
       <img
         className="border-3 border-zinc-300/20  hover:bg-gray-100/30 w-full h-full rounded-full"

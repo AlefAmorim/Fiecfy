@@ -11,6 +11,14 @@ input{
   outline:0;
 }
 
+.bg-gradient-black {
+  @apply bg-linear-to-t from-primary from-70% to-[#242424];
+}
+
+.default-round-lg {
+  @apply lg:rounded-md ;
+}
+
 @theme{
   --font-default:"Plus Jakarta Sans", sans-serif;
   --font-default2:"DM Sans", sans-serif;
