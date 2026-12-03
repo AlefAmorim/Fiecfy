@@ -6,7 +6,7 @@ import Button from "../components/Button";
 import { IoLogOutOutline, IoSaveOutline } from "react-icons/io5";
 import InputLabel from "../components/InputLabel";
 import { IoSave } from "react-icons/io5";
-import { updateUser } from "../services/apiUsers";
+import { updateUser, upload } from "../services/apiUsers";
 import { notify } from "../utils/alert";
 import { logout } from "../services/apiAuth";
 import { Navigate, useNavigate } from "react-router";
@@ -65,6 +65,14 @@ function Profile() {
     setFormData({ ...formData, [name]: value });
   };
 
+  const changePhoto = async (e) => {
+    const formData = new FormData();
+    formData.append("profile_pic", e.target.files[0]);
+    const response = await upload(formData);
+    if(response.message) notify(response.message);
+    if(response.path) setUser({...user, pic_url: response.path});
+  }
+
   const validateFields = () => {
     const fields = Object.keys(formData);
     const filledFields = fields.filter((field) => formData[field].trim());
@@ -120,18 +128,19 @@ function Profile() {
 
   return (
     <section className="h-full w-full default-round-lg bg-gradient-black overflow-y-auto p-4">
-      <section className="w-full p-3 flex flex-col gap-3 justify-center text-center gap-3">
+      <section className="w-full p-3 flex flex-col gap-3 justify-center text-center">
         <div className="w-full flex justify-center">
           <div className="w-max h-max relative flex justify-center overflow-hidden group cursor-pointer">
             <img
               src={getImageUrl(user.pic_url || "")}
-              className="w-50 rounded-full"
+              className="w-50 h-50 rounded-full"
               alt="Picture Profile"
             />
             <div className="group-hover:scale-100 scale-0 absolute transition-transform top-0  text-zinc-900/80 w-50 h-full flex justify-center items-center rounded-full bg-zinc-900/60">
               <input
                 type="file"
                 className="text-transparent w-full h-full absolute cursor-pointer rounded-full"
+                onChange={changePhoto}
               />
               <SiGooglephotos size={50} className="pointer-events-none" />
             </div>
