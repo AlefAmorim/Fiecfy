@@ -7,12 +7,11 @@ import { useContext, useEffect, useState } from "react";
 import UserContext from "../contexts/UserContext";
 import { listPlaylistsUser } from "../services/apiPlaylists";
 import getImageUrl from "../utils/getImgUrl";
-import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 import {
   LuPanelLeftClose,
   LuPanelLeftOpen,
-  LuPanelRightClose,
 } from "react-icons/lu";
+import { useNavigate } from "react-router";
 
 const painelHiddenBtnStyle = `
 w-full h-full flex items-center p-2 justify-center text-zinc-400 group-hover:text-zinc-300 cursor-pointer
@@ -32,22 +31,24 @@ const cardsAside = [
     title: "Create your first playlist",
     text: "It's easy, we'll help you",
     textBtn: "Create playlist",
-    clickHandler: () => {},
+    // clickHandler: () => {},
     titleBtn: "Create Playlist",
   },
   {
     title: "Let's find some podcasts to follow",
     text: "We'll keep you updated on new episodes",
     textBtn: "Browse podcasts",
-    clickHandler: () => {},
+    // clickHandler: () => window.location.href = "/Login",
     titleBtn: "Browse podcasts",
   },
 ];
 
 function AsideLeft() {
   const { user } = useContext(UserContext);
+  const navigate = useNavigate();
   const [playlists, setPlaylists] = useState([]);
   const [hidden, setHidden] = useState(false);
+
 
   useEffect(() => {
     const buscarPlaylists = async () => {
@@ -61,7 +62,7 @@ function AsideLeft() {
   return (
     // <aside className="w-[30%] bg-primary rounded-md">
     <Aside className={`relative ${hidden ? "w-max" : "w-full"}`}>
-      { Object.keys(user).length && (
+      { user && Object.keys(user).length && (
         <div className="absolute w-full h-full after:h-full after:absolute after:bg-zinc-950/20 after:w-[50%] after:flex after:z-40 after:-translate-x-full after:transition-transform group-hover:after:translate-0 after:top-0 pointer-events-none">
           <Button
             className={defaultBtnStyle}
@@ -115,6 +116,7 @@ function AsideLeft() {
                   title={card.titleBtn}
                   type="button"
                   label={card.textBtn}
+                  clickHandler={()=> navigate("/Login")}
                 />
               </Card>
             ))}

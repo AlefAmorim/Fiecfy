@@ -1,7 +1,6 @@
 import Footer from "../components/Footer";
 import { IoLogoInstagram, IoLogoFacebook } from "react-icons/io5";
 import { RiTwitterXLine } from "react-icons/ri";
-import { artistas, trends } from "../mockData/playlists";
 import Card from "../components/Card";
 import ContainerScroll from "../components/ContainerScroll";
 import SkeletonMusic from "../components/Skeletons/SkeletonMusic";
@@ -12,6 +11,11 @@ import { notify } from "../utils/alert";
 import getImageUrl from "../utils/getImgUrl";
 import { listArtists } from "../services/apiArtists";
 import PlaylistContext from "../contexts/PlaylistContext";
+import UserContext from "../contexts/UserContext";
+import Banner from "../components/Banner";
+import { createPortal } from "react-dom";
+import { NavLink } from "react-router";
+import Button from "../components/Button";
 
 const itemsFooter = [
   {
@@ -99,9 +103,11 @@ const itemsFooter = [
 
 function Home() {
   const [loading, setLoading] = useState(true);
+  const [showBanner, setShowBanner] = useState(false);
   const [playlists, setPlaylists] = useState([]);
   const [artists, setArtists] = useState([]);
-  const { setPlaylist } = useContext(PlaylistContext);
+  const { playlist, setPlaylist } = useContext(PlaylistContext);
+  const { user } = useContext(UserContext);
 
   const fetchArtists = async () => {
     const [dataArtists] = await listArtists();
@@ -114,7 +120,12 @@ function Home() {
     return dataPlaylists;
   };
 
-  const cardClick = (playlist) => setPlaylist(playlist);
+  const closeBanner = () => setShowBanner(false);
+
+  const cardClick = (playlist) => {
+    setPlaylist(playlist);
+    if (!user) setShowBanner(true);
+  };
 
   useEffect(() => {
     const fetchDatas = async () => {
@@ -143,7 +154,8 @@ function Home() {
                 img={getImageUrl(playlist.picture_url)}
                 title={playlist.name}
                 key={playlist.id}
-                onBtnClick={()=> cardClick(playlist)}
+                onBtnClick={() => cardClick(playlist)}
+                // onBtnClick={()=> verify(()=>alert("ok"))}
               />
             ))
           )}
@@ -171,6 +183,60 @@ function Home() {
         </ContainerScroll>
       </section>
       <Footer items={itemsFooter} />
+      {showBanner &&
+        createPortal(
+          <Banner
+            className="animate-fadeIn absolute top-0 bg-zinc-900/50 w-dvw h-dvh z-50 flex justify-center items-center flex-col"
+            clickHandler={closeBanner}
+          >
+            <div className="w-max">
+              <Button
+                clickHandler={closeBanner}
+                label="Close"
+                className="underline text-zinc-400"
+              />
+              <div
+                className="w-150 h-max p-3 flex gap-3 items-center rounded-md bg-gradient-black"
+                /*bg-linear-to-t from-green-600 to-green-800"*/ onClick={(e) =>
+                  e.stopPropagation()
+                }
+              >
+                <img
+                  src={getImageUrl(playlist?.picture_url)}
+                  alt={`Image playlist ${playlist?.name || ""}`}
+                  className="rounded-sm"
+                />
+                <div className="text-center">
+                  <h3 className="font-bold text-xl text-zinc-100">
+                    Do do you wan't to hear the {playlist?.name} playlist?
+                  </h3>
+                  <p className="font-medium mt-5 text-sm text-zinc-300 ">
+                    Do the{" "}
+                    {
+                      <NavLink
+                        to="/Login"
+                        className="font-semibold underline hover:text-zinc-100"
+                      >
+                        Login
+                      </NavLink>
+                    }{" "}
+                    or{" "}
+                    {
+                      <NavLink
+                        to="/SingUp"
+                        className="font-semibold underline hover:text-zinc-100"
+                      >
+                        SingUp
+                      </NavLink>
+                    }{" "}
+                    to enjoy this and much more...
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Banner>,
+          document.body,
+        )}
     </section>
   );
 }

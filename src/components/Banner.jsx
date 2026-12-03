@@ -6,9 +6,9 @@ const defaultStyles = {
 }
 
 
-function Banner({children, bannerStyle = 1, className}) {
+function Banner({children, bannerStyle = 1, className, clickHandler}) {
   return (
-    <div className={`${defaultStyles[bannerStyle] || ""} ${className}`}>
+    <div className={`${defaultStyles[bannerStyle] || ""} ${className}`} onClick={clickHandler}>
       {children}
     </div>
   )

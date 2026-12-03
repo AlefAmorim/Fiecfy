@@ -29,6 +29,7 @@ export async function me() {
     try {
         const response = await api.get("/auth/me");
         const { data } = response;
+        console.log(data)
         return data;
     } catch (error) {
         const { data } = error.response;
@@ -36,4 +37,9 @@ export async function me() {
         console.log(data)
         return data;
     }
+} 
+
+export async function logout() {
+    localStorage.removeItem("token");
+    return true;
 } 

@@ -17,7 +17,8 @@ function InputLabel({
   type = "test",
   placeholder,
   changeHandler,
-  inputHandler
+  inputHandler,
+  error
 }) {
   const [showPass, setShowPass] = useState(false);
   
@@ -33,7 +34,7 @@ function InputLabel({
           )
         }
       </label>
-      <div className={`${defaultClassName} ${className} ${focusClassName}`}>
+      <div className={`${defaultClassName} ${className} ${focusClassName} ${error ?"err":""}`}>
         <div className=" bg-red flex items-center">
           {icon}
         </div>
@@ -46,6 +47,13 @@ function InputLabel({
           )
         }
       </div>
+      {
+        error && (
+          <div className="text-red-500 text-xs">
+            <span>{error}</span>
+          </div>
+        )
+      }
     </div>
   )
 }
