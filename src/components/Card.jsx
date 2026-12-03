@@ -22,7 +22,7 @@ function Card({ children, title, img, alt, cardStyle = "default", classImg, clas
       )}
     </div>
   ) : (
-    <div className={`${cards.playlist} ${className}`} style={styleObj}>
+    <div className={`${cards.playlist} ${className}`} style={styleObj} onClick={onCardClick}>
       <img className={`rounded-md w-20 ${classImg}`} src={img} alt={alt} />
       <h3 className={`text-balance ${classTitle}`}>{title}</h3>
     </div>

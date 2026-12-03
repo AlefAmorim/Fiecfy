@@ -4,9 +4,11 @@ import { FaPlus } from "react-icons/fa6";
 import Card from "../components/Card";
 import Aside from "../components/Aside";
 import { useContext, useEffect, useState } from "react";
+import PlaylistContext from '../contexts/PlaylistContext';
 import UserContext from "../contexts/UserContext";
 import { listPlaylistsUser } from "../services/apiPlaylists";
 import getImageUrl from "../utils/getImgUrl";
+import ModalCreatePlaylist from "../components/Modais/ModalCreatePlaylist";
 import {
   LuPanelLeftClose,
   LuPanelLeftOpen,
@@ -45,16 +47,21 @@ const cardsAside = [
 
 function AsideLeft() {
   const { user } = useContext(UserContext);
+  const { setPlaylist } = useContext(PlaylistContext);
   const navigate = useNavigate();
-  const [playlists, setPlaylists] = useState([]);
+  const [playlistsUser, setPlaylistsUser] = useState([]);
   const [hidden, setHidden] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
 
-
+  const changeCurrentPlaylist = (clickedPlaylist) => {
+    console.log(clickedPlaylist)
+    setPlaylist(clickedPlaylist);
+  }
   useEffect(() => {
     const buscarPlaylists = async () => {
       const [data] = await listPlaylistsUser();
 
-      setPlaylists(data);
+      setPlaylistsUser(data);
     };
     buscarPlaylists();
   }, []);
@@ -85,14 +92,16 @@ function AsideLeft() {
         <Button
           title="add playlist"
           icon={<FaPlus />}
+          type="button"
           className="w-10! h-10! hover:scale-none! text-zinc-400 hover:text-zinc-300 hover:bg-zinc-400/20   bg-zinc-400/10"
+          clickHandler={() => setModalOpen(true)}
         />
       </Header>
       <section
-        className={`w-full overflow-scroll ${playlists.length ? "max-h-full overflow-scroll" : "h-[35%]"} flex flex-col gap-3 p-3`}
+        className={`w-full overflow-scroll ${playlistsUser.length ? "max-h-full overflow-scroll" : "h-[35%]"} flex flex-col gap-3 p-3`}
       >
         {user
-          ? playlists.map((playlist, idx) => (
+          ? playlistsUser.map((playlist, idx) => (
               <Card
                 key={idx}
                 img={getImageUrl(playlist.picture_url)}
@@ -102,6 +111,7 @@ function AsideLeft() {
                 classTitle={`${hidden ? "hidden" : ""}`}
                 title={playlist.name}
                 cardStyle="playlist"
+                onCardClick={() => changeCurrentPlaylist(playlist)}
               />
             ))
           : cardsAside.map((card, idx) => (
@@ -121,6 +131,7 @@ function AsideLeft() {
               </Card>
             ))}
       </section>
+      <ModalCreatePlaylist open={modalOpen} closeHandler={() => setModalOpen(!modalOpen)}/>
     </Aside>
   );
 }

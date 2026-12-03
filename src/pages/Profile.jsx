@@ -69,7 +69,7 @@ function Profile() {
     const formData = new FormData();
     formData.append("profile_pic", e.target.files[0]);
     const response = await upload(formData);
-    if(response.message) notify(response.message);
+    if(response.message) notify("success", response.message);
     if(response.path) setUser({...user, pic_url: response.path});
   }
 
