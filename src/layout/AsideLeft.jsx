@@ -3,19 +3,29 @@ import Button from "../components/Button";
 import { FaPlus } from "react-icons/fa6";
 import Card from "../components/Card";
 import Aside from "../components/Aside";
-import { useContext, useEffect, useState } from "react";
+import { useContext, useState } from "react";
 import PlaylistContext from "../contexts/PlaylistContext";
 import UserContext from "../contexts/UserContext";
-import { createPlaylist, listPlaylistsUser } from "../services/apiPlaylists";
+import { createPlaylist } from "../services/apiPlaylists";
 import getImageUrl from "../utils/getImgUrl";
 import ModalCreatePlaylist from "../components/Modais/ModalCreatePlaylist";
 import { LuPanelLeftClose, LuPanelLeftOpen } from "react-icons/lu";
 import { notify } from "../utils/alert.js";
 import { useNavigate } from "react-router";
+import Banner from "../components/Banner.jsx";
+import { NavLink } from "react-router";
+import { createPortal } from "react-dom";
+import { IoClose } from "react-icons/io5";
+import { UseUserPlaylistContext } from "../contexts/UserPlaylistsContext.jsx";
 
 const painelHiddenBtnStyle = `
 w-full h-full flex items-center p-2 justify-center text-zinc-400 group-hover:text-zinc-300 cursor-pointer
 `;
+
+const defaultBannerLinkClass = `w-2/4 text-center font-semibold flex items-center  justify-center rounded-full p-1 border-2 border-zinc-100 hover:bg-zinc-100 hover:text-zinc-900 transition-colors`;
+
+const triangleClass = `
+before:content-[''] before:inline before:absolute before:border-10 before:top-10 before:-left-2.5 before:border-t-10 before:border-b-10 before:border-l-0 before:border-r-10 before:border-t-transparent before:border-b-transparent before:border-green-500`
 
 const defaultBtnStyle = `
 absolute -translate-x-full z-50 group-hover:translate-0 transition-transform top-2 left-2 w-max! text-zinc-500 hover:scale-100! hover:text-zinc-400 h-max!
@@ -43,14 +53,14 @@ const cardsAside = [
   },
 ];
 
-
 function AsideLeft() {
   const navigate = useNavigate();
+  const { playlistsUser } = UseUserPlaylistContext();
   const { user } = useContext(UserContext);
   const { setPlaylist } = useContext(PlaylistContext);
-  const [playlistsUser, setPlaylistsUser] = useState([]);
   const [hidden, setHidden] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
+  const [bannerOpen, setBannerOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const createHandler = async (e) => {
@@ -75,14 +85,6 @@ function AsideLeft() {
   const changeCurrentPlaylist = (clickedPlaylist) => {
     setPlaylist(clickedPlaylist);
   };
-  useEffect(() => {
-    const buscarPlaylists = async () => {
-      const [data] = await listPlaylistsUser();
-
-      setPlaylistsUser(data);
-    };
-    buscarPlaylists();
-  }, []);
 
   return (
     // <aside className="w-[30%] bg-primary rounded-md">
@@ -102,21 +104,21 @@ function AsideLeft() {
             clickHandler={() => setHidden(!hidden)}
           />
         </div>
-      ): null}
+      ) : null}
       <Header
         className={`bg-inherit! p-4! rounded-md ${hidden && user ? "justify-center" : "justify-between"}`}
       >
-        <h2 className={`${hidden && user? "hidden" : ""}`}>Your Library</h2>
+        <h2 className={`${hidden && user ? "hidden" : ""}`}>Your Library</h2>
         <Button
           title="add playlist"
           icon={<FaPlus />}
           type="button"
           className="w-10! h-10! hover:scale-none! text-zinc-400 hover:text-zinc-300 hover:bg-zinc-400/20   bg-zinc-400/10"
-          clickHandler={() => setModalOpen(true)}
+          clickHandler={() => (user ? setModalOpen(true) : setBannerOpen(true))}
         />
       </Header>
       <section
-        className={`w-full overflow-scroll ${playlistsUser.length ? "max-h-full overflow-scroll" : "h-[35%]"} flex flex-col gap-3 p-3`}
+        className={`w-full overflow-scroll ${playlistsUser?.length ? "max-h-full overflow-scroll" : "h-[35%]"} flex flex-col gap-3 p-3`}
       >
         {user
           ? playlistsUser.map((playlist, idx) => (
@@ -156,6 +158,37 @@ function AsideLeft() {
         closeHandler={closeModal}
         createHandler={createHandler}
       />
+      {bannerOpen &&
+        createPortal(
+          <Banner
+            className={`z-50 absolute w-80 top-50 left-80 bg-linear-to-t from-violet-700 to-green-600 text-zinc-100 h-max flex flex-col p-4 rounded-lg gap-4
+            ${triangleClass}
+        animate-fadeIn`}
+          >
+            <header className="flex justify-between">
+              <h3 className="text-lg font-bold text-balance">
+                Login or Register to enjoy all of our benefits
+              </h3>
+              <Button
+                title="close modal create playlist"
+                className="w-10! h-10! flex hover:scale-100! text-zinc-100 rounded-full! hover:bg-zinc-950/20"
+                id="close"
+                name="close"
+                icon={<IoClose size={20} />}
+                clickHandler={() => setBannerOpen(!bannerOpen)}
+              />
+            </header>
+            <section className="flex gap-3 w-full">
+              <NavLink className={`${defaultBannerLinkClass}`} to="/Login">
+                Login
+              </NavLink>
+              <NavLink className={`${defaultBannerLinkClass}`} to="/SingUp">
+                Register
+              </NavLink>
+            </section>
+          </Banner>,
+          document.body,
+        )}
     </Aside>
   );
 }

@@ -12,6 +12,9 @@ import PlaylistContext from "./contexts/PlaylistContext";
 import Profile from "./pages/Profile";
 import PlaylistDetails from "./pages/PlaylistDetails";
 import Protected from "./components/Protected";
+import { UserPlaylistProvider } from "./contexts/UserPlaylistsContext";
+import PlaylistsUser from "./pages/UserLibrary";
+import UserLibrary from "./pages/UserLibrary";
 
 function App() {
   const [user, setUser] = useState(0);
@@ -25,9 +28,11 @@ function App() {
           <Route
             element={
               <Auth>
-                <PlaylistContext value={{playlist, setPlaylist}}>
-                  <Layout />
-                </PlaylistContext>
+                <UserPlaylistProvider>
+                  <PlaylistContext value={{playlist, setPlaylist}}>
+                    <Layout />
+                  </PlaylistContext>
+                </UserPlaylistProvider>
               </Auth>
             }
           >
@@ -37,6 +42,7 @@ function App() {
               <Route element={<Protected/>}>
                 <Route path="/Profile" element={<Profile />} />
                 <Route path="/Playlist/Details/:id" element={<PlaylistDetails />} />
+                <Route path="/Library" element={<UserLibrary />} />
               </Route>
             }
           </Route>

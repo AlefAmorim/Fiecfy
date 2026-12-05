@@ -42,12 +42,12 @@ const linksLg = [
 const breaks = {
   sm: 0,
   md: 0,
-  lg: 900,
+  lg: 1024,
 };
 
 function Layout() {
   // const [searchParams, setSearchParams] = useSearchParams();
-  const [windowWidth, setWindowWidth] = useState(0);
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [notWidthLg, setNotWidthLg] = useState(false);
   // const navigate = useNavigate();
 
@@ -98,7 +98,7 @@ function Layout() {
         linksNavBar={linksNavBar}
         notWidthLg={notWidthLg}
       />
-      <main className="bg-zinc-950 lg:p-1 w-full flex gap-2 lg:grid lg:grid-cols-[auto_minmax(60%,1fr)_auto] lg:transition-[grid-template-columns]">
+      <main className="bg-zinc-950 lg:p-1 w-full flex gap-2 lg:grid lg:grid-cols-[auto_1fr_auto] lg:transition-[grid-template-columns]">
         <AsideLeft />
         {/* <section className=" overflow-y-auto"> */}
         <Outlet /> {/* Renderiza a página da rota  */}

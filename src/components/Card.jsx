@@ -3,7 +3,7 @@ import Button from "./Button";
 
 const cards = {
   default: `flex-none w-40 p-2 hover:bg-zinc-600/30! font-medium text-zinc-100 rounded-sm`,
-  playlist: `flex gap-3  h-full items-center bg-zinc-500  font-semibold text-zinc-100 rounded-sm hover:scale-102`
+  playlist: `flex gap-3  p-2 h-full items-center bg-zinc-500  font-semibold text-zinc-100 rounded-sm hover:scale-102`
 };
 
 function Card({ children, title, img, alt, cardStyle = "default", classImg, className, classTitle, styleObj, onCardClick, onBtnClick, titleClick}) {

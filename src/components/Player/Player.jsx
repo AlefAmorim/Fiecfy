@@ -39,6 +39,17 @@ function Player() {
   const audioRef = useRef();
   const { playlist } = useContext(PlaylistContext);
 
+  const formatDuration = (durationSeconds) => {
+    const min = Math.floor(durationSeconds / 60)
+      .toString()
+      .padStart(2, "0");
+    const seg = Math.floor(durationSeconds % 60)
+      .toString()
+      .padStart(2, "0");
+    const formatted = `${min}:${seg}`;
+    return formatted;
+  };
+
   useEffect(() => {
     const getSongsPlaylist = () => {
       if (playlist) {
@@ -66,16 +77,6 @@ function Player() {
     setCurrentSong(song);
   };
 
-  const formatDuration = (durationSeconds) => {
-    const min = Math.floor(durationSeconds / 60)
-      .toString()
-      .padStart(2, "0");
-    const seg = Math.floor(durationSeconds % 60)
-      .toString()
-      .padStart(2, "0");
-    const formatted = `${min}:${seg}`;
-    return formatted;
-  };
 
   const handleDurationChoose = (e) => {
     const { value } = e.target;
@@ -84,18 +85,25 @@ function Player() {
 
   useEffect(() => {
     const changeIconVolume = () => {
+      let icon;
       switch (true) {
         case volume === 0:
-          return <FaVolumeXmark size={25} />;
+          icon = <FaVolumeXmark size={25} />;
+          break;
         case volume >= 1 && volume < 25:
-          return <FaVolumeOff size={25} />;
+          icon = <FaVolumeOff size={25} />;
+          break;
         case volume >= 25 && volume < 50:
-          return <FaVolumeLow size={25} />;
+          icon = <FaVolumeLow size={25} />;
+          break;
         case volume >= 50 && volume <= 100:
-          return <FaVolumeHigh size={25} />;
+          icon = <FaVolumeHigh size={25} />;
+          break;
         default:
-          return <FaVolumeOff size={25} />;
+          icon = <FaVolumeOff size={25} />;
       }
+
+      setIconVolume(icon);
     };
 
     const { current: element } = audioRef;
@@ -103,7 +111,7 @@ function Player() {
       element.volume = volume / 100;
     }
 
-    setIconVolume(changeIconVolume());
+    changeIconVolume();
   }, [volume]);
 
   useEffect(() => {
@@ -131,7 +139,7 @@ function Player() {
 
   return (
     // <div className="w-[95vw] md:relative p-2 rounded-sm absolute -translate-y-10 bg-linear-to-t to-green-800 from-green-900">
-    <div className="w-[95vw] md:relative md:w-full h-full p-2 rounded-sm absolute md:translate-y-0 md:rounded-0 md:bg-primary flex justify-between -translate-y-10 bg-linear-to-t to-zinc-800 from-zinc-900">
+    <div className="w-[98vw] md:w-[95vw] lg:relative lg:w-full h-full p-2 rounded-sm absolute md:translate-y-0 md:rounded-0 md:bg-primary flex justify-between lg:bottom-0 bottom-20 z-50 bg-linear-to-t to-zinc-800 from-zinc-900">
       <div className="h-full w-max p-2 flex gap-2 items-center">
         <div className="h-10">
           <img
@@ -142,7 +150,7 @@ function Player() {
         </div>
         <div className="flex gap-3 items-center">
           <div>
-            <h2 className="text-md text-white font-bold">
+            <h2 className="text-xs text-balance md:text-md text-white font-bold">
               {currentSong?.title}
             </h2>
             <p className="text-xs text-zinc-400 font-semibold">
@@ -219,7 +227,7 @@ function Player() {
         </div>
       </div>
       <div>
-        <div className="flex gap-2 items-center h-full">
+        <div className="hidden gap-2 items-center h-full lg:flex">
           <button
             type="button"
             className="text-zinc-500 h-max p-2 rounded-full w-max hover:bg-zinc-500/20 cursor-pointer"

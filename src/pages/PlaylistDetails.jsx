@@ -13,11 +13,11 @@ import { GoHome } from "react-icons/go";
 import SkeletonPlaylistDetails from "../components/Skeletons/SkeletonPlaylistDetails";
 
 const titles = [
-  { field: "cover_image", label: "Image" },
-  { field: "track_number", label: "#" },
+  { field: "cover_image", label: "Image"},
+  { field: "track_number", label: "#", className:"hidden md:flex"},
   { field: "title", label: "Title" },
-  { field: "is_explicit", label: "Explicit" },
-  { field: "duration_formatted", label: <FiClock size={20} /> },
+  // { field: "is_explicit", label: "Explicit" },
+  { field: "duration_formatted", label: <FiClock size={20} />, className:"" },
 ];
 
 function PlaylistDetails() {
@@ -70,9 +70,9 @@ function PlaylistDetails() {
             </section>
           </section>
           <section className="w-full">
-            <section className={`w-full grid grid-cols-5 items-center`}>
+            <section className={`w-full grid grid-cols-3 md:grid-cols-4 items-center`}>
               {titles.map((title) => (
-                <h3 className="font-semibold text-lg text-zinc-200">
+                <h3 className={`font-semibold text-lg text-zinc-200 ${title.className}`}>
                   {title.label}
                 </h3>
               ))}
@@ -80,7 +80,7 @@ function PlaylistDetails() {
             <section className="w-full">
               {songs.map((song, idx) => (
                 <Card
-                  className="w-full! grid items-center grid-cols-5"
+                  className="w-full! grid items-center grid-cols-3 md:grid-cols-4"
                   key={idx}
                 >
                   <div className="h-20 rounded-md">
@@ -90,19 +90,21 @@ function PlaylistDetails() {
                       alt={`Image song ${song.title}`}
                     />
                   </div>
-                  <span key={`track-${idx}`}>{idx + 1}</span>
-                  <h4 className="text-balance">{song.title}</h4>
-                  <span
-                    className="text-center text-green-500 w-full "
-                    key={`explicit-${idx}`}
-                  >
-                    {song.is_explicit ? (
-                      <TbExplicit size={25} />
-                    ) : (
-                      <TbExplicitOff size={25} />
-                    )}
-                  </span>
-                  <span key={`duration-${idx}`}>{song.duration_formatted}</span>
+                  <span key={`track-${idx}`} className="hidden md:flex">{idx + 1}</span>
+                  <h4 className="text-balance">
+                    {song.title}
+                    <span
+                      className="text-center text-green-500 w-full "
+                      key={`explicit-${idx}`}
+                    >
+                      {song.is_explicit ? (
+                        <TbExplicit size={20} />
+                      ) : (
+                        <TbExplicitOff size={20} />
+                      )}
+                    </span>
+                    </h4>
+                  <span key={`duration-${idx}`} >{song.duration_formatted}</span>
                 </Card>
               ))}
             </section>

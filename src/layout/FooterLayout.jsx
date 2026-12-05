@@ -15,11 +15,11 @@ function FooterLayout({
   const { user } = useContext(UserContext);
 
     return (
-      <div className="w-full relative h-full flex justify-center">
+      <div className="w-full relative flex justify-center bg-transparent">
         {notWidthLg &&
         <Navbar
           links={links}
-          className="w-[90dvw]! justify-center -translate-y-100 m-auto rounded-full bottom-2! gap-5! animate-slideUp"
+          className="w-full! justify-center -translate-y-1 relative! m-auto bottom-2! gap-5! animate-slideUp"
           position="BOTTOM"
         />
         }

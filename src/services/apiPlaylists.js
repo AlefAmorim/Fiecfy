@@ -8,9 +8,9 @@ export async function listPlaylistsUser() {
         const { data } = response;
 
         return data;
-    } catch (error) {
-        const { data } = error.response || defaultObjError;
-        return data;
+    } catch {
+        // const { data } = error.response || defaultObjError;
+        return [];
     }
 }
 
