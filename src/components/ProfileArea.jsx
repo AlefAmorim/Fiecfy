@@ -15,7 +15,7 @@ function ProfileArea() {
     <div className="w-14 h-14 relative flex p-1 cursor-pointer" onClick={()=> navigate("/Profile")}>
       <img
         className="border-3 border-zinc-300/20  hover:bg-gray-100/30 w-full h-full rounded-full"
-        src={getImageUrl(user.pic_url)}
+        src={getImageUrl(user.pic_url || "")}
         alt="Profile picture"
       />
     </div>

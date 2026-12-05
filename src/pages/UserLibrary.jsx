@@ -23,7 +23,7 @@ function UserLibrary() {
               title={playlist.name}
               classTitle="lg:hidden"
               classImg="lg:w-full lg:h-full"
-              className="md:w-50 h-2/4! bg-transparent! hover:bg-zinc-950/20!"
+              className="md:w-50 h-max! bg-transparent! hover:bg-zinc-950/20!"
               key={pIdx}
             />
           ))

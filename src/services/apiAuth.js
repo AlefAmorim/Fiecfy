@@ -18,9 +18,8 @@ export async function register(dados) {
 
         return data;
     } catch (error) {
-        const { data } = error.response;
+        const { data } = error?.response || null;
         // throw error;
-        console.log(data)
         return data;
     }
 } 

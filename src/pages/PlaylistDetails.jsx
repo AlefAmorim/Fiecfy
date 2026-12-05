@@ -46,7 +46,7 @@ function PlaylistDetails() {
       {playlistDetails ? (
         <section className="flex flex-col gap-10 ">
           <section className="flex gap-3 items-end">
-            <div className="h-full rounded-md">
+            <div className="lg:w-1/4 h-full rounded-md">
               <img
                 className="rounded-md"
                 src={getImageUrl(playlistDetails.picture_url)}
