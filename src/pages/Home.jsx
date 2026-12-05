@@ -14,7 +14,7 @@ import PlaylistContext from "../contexts/PlaylistContext";
 import UserContext from "../contexts/UserContext";
 import Banner from "../components/Banner";
 import { createPortal } from "react-dom";
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import Button from "../components/Button";
 
 const itemsFooter = [
@@ -102,6 +102,7 @@ const itemsFooter = [
 ];
 
 function Home() {
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [showBanner, setShowBanner] = useState(false);
   const [playlists, setPlaylists] = useState([]);
@@ -119,6 +120,11 @@ function Home() {
     if (dataPlaylists.message) notify("error", dataPlaylists.message);
     return dataPlaylists;
   };
+
+  const redirect = (playlist) => {
+    // setPlaylist(playlist);
+    navigate(`/Playlist/Details/${playlist.id}`,);
+  }
 
   const closeBanner = () => setShowBanner(false);
 
@@ -155,6 +161,7 @@ function Home() {
                 title={playlist.name}
                 key={playlist.id}
                 onBtnClick={() => cardClick(playlist)}
+                titleClick={() => redirect(playlist)}
                 // onBtnClick={()=> verify(()=>alert("ok"))}
               />
             ))

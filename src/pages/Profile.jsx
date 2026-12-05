@@ -5,11 +5,10 @@ import { SiGooglephotos } from "react-icons/si";
 import Button from "../components/Button";
 import { IoLogOutOutline, IoSaveOutline } from "react-icons/io5";
 import InputLabel from "../components/InputLabel";
-import { IoSave } from "react-icons/io5";
 import { updateUser, upload } from "../services/apiUsers";
 import { notify } from "../utils/alert";
 import { logout } from "../services/apiAuth";
-import { Navigate, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 
 const filed_edit = [
   {
@@ -166,7 +165,7 @@ function Profile() {
         />
       </section>
       <section className="p-3 text-zinc-100">
-        <form onSubmit={submitHandler} className="grid grid-cols-2 gap-3">
+        <form onSubmit={submitHandler} className="grid md:grid-cols-2 gap-3">
           {filed_edit.map((field) => (
             <InputLabel
               id={field.field}

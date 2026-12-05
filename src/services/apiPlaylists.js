@@ -1,5 +1,7 @@
 import api from './api.js';
 
+const defaultObjError = { message: "Internal server error" };
+
 export async function listPlaylistsUser() {
     try {
         const response = await api.get("/playlists/list-playlists-user");
@@ -7,7 +9,7 @@ export async function listPlaylistsUser() {
 
         return data;
     } catch (error) {
-        const { data } = error.response;
+        const { data } = error.response || defaultObjError;
         return data;
     }
 }
@@ -18,7 +20,7 @@ export async function listPublicPlaylists() {
         const { data } = response;
         return data;
     } catch (error) {
-        const { data } = error.response;
+        const { data } = error.response || defaultObjError;
         return data;
     }
 }
@@ -29,7 +31,18 @@ export async function createPlaylist(playlistData) {
         const { data } = response;
         return data;
     } catch (error) {
-        const { data } = error.response;
+        const { data } = error.response || defaultObjError;
         return data;
+    }
+}
+
+export async function getPlaylistById(id) {
+    try {
+        const response = await api.get(`/playlists/get-playlist/${Number(id)}`);
+        const { data } = response;
+
+        return data;
+    } catch {
+        return null;
     }
 }

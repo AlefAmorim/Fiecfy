@@ -40,6 +40,6 @@ export async function me() {
 } 
 
 export async function logout() {
-    localStorage.removeItem("token");
+    localStorage.removeItem("tkn");
     return true;
 } 

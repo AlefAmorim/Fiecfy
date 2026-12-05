@@ -19,7 +19,7 @@ after:h-full after:bg-zinc-950/80 after:w-20 after:flex
 
 function AsideRight() {
   const navigate = useNavigate();
-  const [hidden, setHidden] = useState(false);
+  const [hidden, setHidden] = useState(true);
   const { playlist } = useContext(PlaylistContext);
 
   return (

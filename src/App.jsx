@@ -10,6 +10,8 @@ import Auth from "./components/Auth";
 import { Toaster } from "sonner";
 import PlaylistContext from "./contexts/PlaylistContext";
 import Profile from "./pages/Profile";
+import PlaylistDetails from "./pages/PlaylistDetails";
+import Protected from "./components/Protected";
 
 function App() {
   const [user, setUser] = useState(0);
@@ -31,7 +33,12 @@ function App() {
           >
             <Route path="/" element={<Home />} />
             <Route path="/Search" element={<Search />} />
-            <Route path="/Profile" element={<Profile />} />
+            {
+              <Route element={<Protected/>}>
+                <Route path="/Profile" element={<Profile />} />
+                <Route path="/Playlist/Details/:id" element={<PlaylistDetails />} />
+              </Route>
+            }
           </Route>
           {/* </Auth> */}
         </Routes>

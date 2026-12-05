@@ -43,24 +43,15 @@ const cardsAside = [
   },
 ];
 
-const defaultPlaylistData = {
-  name: "",
-  public: 0,
-  picture_url: "",
-};
 
 function AsideLeft() {
+  const navigate = useNavigate();
   const { user } = useContext(UserContext);
   const { setPlaylist } = useContext(PlaylistContext);
-  const navigate = useNavigate();
   const [playlistsUser, setPlaylistsUser] = useState([]);
-  const [hidden, setHidden] = useState(false);
+  const [hidden, setHidden] = useState(true);
   const [modalOpen, setModalOpen] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [newPlaylistData, setNewPlaylistData] = useState({
-    ...defaultPlaylistData,
-    user_id: user.id,
-  });
 
   const createHandler = async (e) => {
     e.preventDefault();
@@ -77,21 +68,8 @@ function AsideLeft() {
     setLoading(false);
   };
 
-  const changeFields = (e) => {
-    const { name, type } = e.target;
-
-    if (type === "checkbox") {
-      setNewPlaylistData({
-        ...newPlaylistData,
-        [name]: e.target.checked ? 1 : 0,
-      });
-    }
-    setNewPlaylistData({ ...newPlaylistData, [name]: e.target.value });
-  };
-
   const closeModal = () => {
     setModalOpen(!modalOpen);
-    setNewPlaylistData(defaultPlaylistData);
   };
 
   const changeCurrentPlaylist = (clickedPlaylist) => {
@@ -109,7 +87,7 @@ function AsideLeft() {
   return (
     // <aside className="w-[30%] bg-primary rounded-md">
     <Aside className={`relative ${hidden ? "w-max" : "w-full"}`}>
-      {user && Object.keys(user).length && (
+      {user && Object.keys(user).length ? (
         <div className="absolute w-full h-full after:h-full after:absolute after:bg-zinc-950/20 after:w-[50%] after:flex after:z-40 after:-translate-x-full after:transition-transform group-hover:after:translate-0 after:top-0 pointer-events-none">
           <Button
             className={defaultBtnStyle}
@@ -124,11 +102,11 @@ function AsideLeft() {
             clickHandler={() => setHidden(!hidden)}
           />
         </div>
-      )}
+      ): null}
       <Header
-        className={`bg-inherit! p-4! rounded-md ${hidden ? "justify-center" : ""}`}
+        className={`bg-inherit! p-4! rounded-md ${hidden && user ? "justify-center" : "justify-between"}`}
       >
-        <h2 className={`${hidden ? "hidden" : ""}`}>Your Library</h2>
+        <h2 className={`${hidden && user? "hidden" : ""}`}>Your Library</h2>
         <Button
           title="add playlist"
           icon={<FaPlus />}
@@ -152,6 +130,7 @@ function AsideLeft() {
                 title={playlist.name}
                 cardStyle="playlist"
                 onCardClick={() => changeCurrentPlaylist(playlist)}
+                titleClick={() => navigate(`/Playlist/Details/${playlist.id}`)}
               />
             ))
           : cardsAside.map((card, idx) => (
@@ -173,7 +152,6 @@ function AsideLeft() {
       </section>
       <ModalCreatePlaylist
         loading={loading}
-        changeHandler={changeFields}
         open={modalOpen}
         closeHandler={closeModal}
         createHandler={createHandler}
