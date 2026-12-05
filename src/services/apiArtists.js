@@ -1,8 +1,8 @@
 import api from './api.js';
 
-export async function listArtists() {
+export async function listArtists(query) {
   try {
-    const response = await api.get("/artists/list-artists?limit=20");
+    const response = await api.get(`/artists/list-artists?limit=20${query ? `&term=${query}` : ""}`);
     const { data } = response;
 
     return data;

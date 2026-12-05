@@ -147,7 +147,7 @@ function Home() {
     <section className="animate-fadeIn default-round-lg bg-gradient-black bg-local overflow-y-scroll pl-4 pt-4 pb-4 h-full">
       <section className="pt-3">
         <h2 className="w-full h-full pl-2 text-xl font-bold text-zinc-100">
-          Trending Songs
+          Popular Playlists
         </h2>
         {/* Trends */}
         <ContainerScroll hasScrollButtons={true}>

@@ -30,7 +30,8 @@ trasition-colors
 function Player() {
   const [paused, setPaused] = useState(true);
   const [saved, setSaved] = useState(false);
-  const [durationTotal, setDurationTotal] = useState(`00:00`);
+  const [durationTotalFormatted, setDurationTotalFormatted] = useState(`00:00`);
+  const [durationTotal, setDurationTotal] = useState(0);
   const [currentDuration, setCurrentDuration] = useState(`00:00`);
   const [iconVolume, setIconVolume] = useState(null);
   const [songs, setSongs] = useState([]);
@@ -55,7 +56,7 @@ function Player() {
       if (playlist) {
         const { songs } = playlist;
         if (songs.length) {
-          setDurationTotal(formatDuration(songs[0].duration_seconds));
+          setDurationTotalFormatted(formatDuration(songs[0].duration_seconds));
 
           setSongs(songs);
           setCurrentSong(songs[0]);
@@ -73,7 +74,7 @@ function Player() {
         ? Math.min(currentSongIndex + 1, songs.length - 1)
         : Math.max(currentSongIndex - 1, 0);
     const song = songs[songIdx];
-    setDurationTotal(formatDuration(song.duration_seconds));
+    setDurationTotalFormatted(formatDuration(song.duration_seconds));
     setCurrentSong(song);
   };
 
@@ -118,7 +119,8 @@ function Player() {
     const { current: element } = audioRef;
     element.addEventListener("durationchange", () => {
       const { duration } = element;
-      setDurationTotal(formatDuration(duration));
+      setDurationTotal(duration || 0);
+      setDurationTotalFormatted(formatDuration(duration || 0));
     });
     element.addEventListener("timeupdate", () => {
       const { currentTime } = element;
@@ -211,13 +213,13 @@ function Player() {
               name="duration"
               min={0}
               onChange={handleDurationChoose}
-              value={audioRef.current?.currentTime}
-              max={audioRef.current?.duration}
+              value={audioRef.current?.currentTime || 0}
+              max={durationTotal}
               id="duration"
               className={`${styles.range} w-full h-full! cursor-pointer`}
             />
             <span className="text-white text-sm font-semibold">
-              {durationTotal}
+              {durationTotalFormatted}
             </span>
           </div>
           <audio

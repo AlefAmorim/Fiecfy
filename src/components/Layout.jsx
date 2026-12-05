@@ -1,4 +1,4 @@
-import { Outlet, /*useNavigate, useSearchParams*/ } from "react-router";
+import { Outlet } from "react-router";
 import { MdHome } from "react-icons/md";
 import { LuSearch, LuLibrary } from "react-icons/lu";
 import { FaSpotify } from "react-icons/fa";
@@ -49,24 +49,12 @@ function Layout() {
   // const [searchParams, setSearchParams] = useSearchParams();
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
   const [notWidthLg, setNotWidthLg] = useState(false);
-  // const navigate = useNavigate();
 
   const verificarBreak = (width) => {
     const isBreak = Object.keys(breaks).some((key) => width >= breaks[key]);
 
     return isBreak;
   };
-
-  // const fetchTerm = async (term, media) => {
-  //   try {
-  //     const response = await fetch(`https://itunes.apple.com/search?term=${term.replace(" ", "+")}&media=${media}`);
-  //     const responseJSON = await response.json();
-  //     if(!response.ok) throw Error(responseJSON);
-  //     return responseJSON;
-  //   } catch (error) {
-  //     console.error(error);
-  //   }
-  // }
 
   
   useEffect(() => {

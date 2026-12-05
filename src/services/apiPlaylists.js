@@ -14,9 +14,9 @@ export async function listPlaylistsUser() {
     }
 }
 
-export async function listPublicPlaylists() {
+export async function listPublicPlaylists(query) {
     try {
-        const response = await api.get("/playlists/list-public-playlists?limit=20");
+        const response = await api.get(`/playlists/list-public-playlists?limit=20${query ? `&term=${query}` : ""}`);
         const { data } = response;
         return data;
     } catch (error) {
