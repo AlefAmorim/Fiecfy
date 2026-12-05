@@ -4,15 +4,13 @@ import { FaPlus } from "react-icons/fa6";
 import Card from "../components/Card";
 import Aside from "../components/Aside";
 import { useContext, useEffect, useState } from "react";
-import PlaylistContext from '../contexts/PlaylistContext';
+import PlaylistContext from "../contexts/PlaylistContext";
 import UserContext from "../contexts/UserContext";
-import { listPlaylistsUser } from "../services/apiPlaylists";
+import { createPlaylist, listPlaylistsUser } from "../services/apiPlaylists";
 import getImageUrl from "../utils/getImgUrl";
 import ModalCreatePlaylist from "../components/Modais/ModalCreatePlaylist";
-import {
-  LuPanelLeftClose,
-  LuPanelLeftOpen,
-} from "react-icons/lu";
+import { LuPanelLeftClose, LuPanelLeftOpen } from "react-icons/lu";
+import { notify } from "../utils/alert.js";
 import { useNavigate } from "react-router";
 
 const painelHiddenBtnStyle = `
@@ -45,6 +43,12 @@ const cardsAside = [
   },
 ];
 
+const defaultPlaylistData = {
+  name: "",
+  public: 0,
+  picture_url: "",
+};
+
 function AsideLeft() {
   const { user } = useContext(UserContext);
   const { setPlaylist } = useContext(PlaylistContext);
@@ -52,11 +56,47 @@ function AsideLeft() {
   const [playlistsUser, setPlaylistsUser] = useState([]);
   const [hidden, setHidden] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [newPlaylistData, setNewPlaylistData] = useState({
+    ...defaultPlaylistData,
+    user_id: user.id,
+  });
+
+  const createHandler = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const formData = new FormData(e.target);
+      formData.append("user_id", user.id);
+      const response = await createPlaylist(formData);
+      if (response.message) notify("success", response.message);
+    } catch (error) {
+      if (error.message) notify("error", error.message);
+    }
+    setLoading(false);
+  };
+
+  const changeFields = (e) => {
+    const { name, type } = e.target;
+
+    if (type === "checkbox") {
+      setNewPlaylistData({
+        ...newPlaylistData,
+        [name]: e.target.checked ? 1 : 0,
+      });
+    }
+    setNewPlaylistData({ ...newPlaylistData, [name]: e.target.value });
+  };
+
+  const closeModal = () => {
+    setModalOpen(!modalOpen);
+    setNewPlaylistData(defaultPlaylistData);
+  };
 
   const changeCurrentPlaylist = (clickedPlaylist) => {
-    console.log(clickedPlaylist)
     setPlaylist(clickedPlaylist);
-  }
+  };
   useEffect(() => {
     const buscarPlaylists = async () => {
       const [data] = await listPlaylistsUser();
@@ -69,7 +109,7 @@ function AsideLeft() {
   return (
     // <aside className="w-[30%] bg-primary rounded-md">
     <Aside className={`relative ${hidden ? "w-max" : "w-full"}`}>
-      { user && Object.keys(user).length && (
+      {user && Object.keys(user).length && (
         <div className="absolute w-full h-full after:h-full after:absolute after:bg-zinc-950/20 after:w-[50%] after:flex after:z-40 after:-translate-x-full after:transition-transform group-hover:after:translate-0 after:top-0 pointer-events-none">
           <Button
             className={defaultBtnStyle}
@@ -126,12 +166,18 @@ function AsideLeft() {
                   title={card.titleBtn}
                   type="button"
                   label={card.textBtn}
-                  clickHandler={()=> navigate("/Login")}
+                  clickHandler={() => navigate("/Login")}
                 />
               </Card>
             ))}
       </section>
-      <ModalCreatePlaylist open={modalOpen} closeHandler={() => setModalOpen(!modalOpen)}/>
+      <ModalCreatePlaylist
+        loading={loading}
+        changeHandler={changeFields}
+        open={modalOpen}
+        closeHandler={closeModal}
+        createHandler={createHandler}
+      />
     </Aside>
   );
 }

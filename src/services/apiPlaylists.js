@@ -22,3 +22,14 @@ export async function listPublicPlaylists() {
         return data;
     }
 }
+
+export async function createPlaylist(playlistData) {
+    try {
+        const response = await api.post("/playlists/create-playlist", playlistData);
+        const { data } = response;
+        return data;
+    } catch (error) {
+        const { data } = error.response;
+        return data;
+    }
+}
