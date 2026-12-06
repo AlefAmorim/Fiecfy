@@ -34,16 +34,14 @@ function SingUp() {
     e.preventDefault();
     setLoading(true);
     setDisabled(true);
-    try {
-      const response = await register(form);
+    const response = await register(form);
+    if(response.error) notify("error", response.error);
+    else {
       notify("success", "Cadastro efetuado com sucesso!");
       navigate("/Login");
-    } catch (error) {
-      notify("error", error.message);
-    } finally {
-      setLoading(false);
-      setDisabled(false);
     }
+    setLoading(false);
+    setDisabled(false);
   };
 
   
