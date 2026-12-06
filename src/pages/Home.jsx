@@ -14,7 +14,6 @@ import { useNavigate, useOutletContext } from "react-router";
 import { listSongs } from "../services/apiSongs";
 import { useCardClick } from "../hooks/useCardClick";
 import BannerPlaylist from "../components/Banners/BannerPlaylist";
-import imagem_random from '../assets/images/defaults/imagem-card-default.png';
 
 const itemsFooter = [
   {
@@ -169,6 +168,7 @@ function Home() {
                 title={song.title}
                 key={song.id}
                 onBtnClick={song.audio_path ?()=> cardSongClick(song) : null}
+                onCardClick={song.audio_path ?()=> cardSongClick(song) : null}
               />
             ))
           )}

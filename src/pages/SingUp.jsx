@@ -37,7 +37,7 @@ function SingUp() {
     const response = await register(form);
     if(response.error) notify("error", response.error);
     else {
-      notify("success", "Cadastro efetuado com sucesso!");
+      notify("success", response.message || "Register made sucessfully!");
       navigate("/Login");
     }
     setLoading(false);

@@ -8,7 +8,7 @@ import InputLabel from "../components/InputLabel";
 import { updateUser, upload } from "../services/apiUsers";
 import { notify } from "../utils/alert";
 import { logout } from "../services/apiAuth";
-import { useNavigate } from "react-router";
+import { useNavigate, useOutletContext } from "react-router";
 
 const filed_edit = [
   {
@@ -46,6 +46,7 @@ const defaultData = {
 
 function Profile() {
   const { user, setUser } = useContext(UserContext);
+  const { notWidthLg } = useOutletContext();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState(defaultData);
@@ -135,7 +136,7 @@ function Profile() {
               className="w-50 h-50 rounded-full"
               alt="Picture Profile"
             />
-            <div className="group-hover:scale-100 scale-0 absolute transition-transform top-0  text-zinc-900/80 w-50 h-full flex justify-center items-center rounded-full bg-zinc-900/60">
+            <div className="group-hover:scale-100 lg:opacity-100 opacity-0 lg:scale-0 absolute transition-transform top-0  text-zinc-900/80 w-50 h-full flex justify-center items-center rounded-full bg-zinc-900/60">
               <input
                 type="file"
                 className="text-transparent w-full h-full absolute cursor-pointer rounded-full"

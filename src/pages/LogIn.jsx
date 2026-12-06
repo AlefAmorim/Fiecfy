@@ -30,7 +30,7 @@ function LogIn() {
       else {
         setUser(response.data);
         localStorage.setItem("tkn", response.tkn);
-        notify("success", response.message || "Login efetuado com sucesso!");
+        notify("success", response.message || "Login made sucessfully!");
         navigate("/");
       }
       setLoading(false);
