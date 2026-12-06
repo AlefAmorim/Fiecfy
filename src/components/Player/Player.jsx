@@ -145,7 +145,7 @@ function Player() {
 
   return (
     // <div className="w-[95vw] md:relative p-2 rounded-sm absolute -translate-y-10 bg-linear-to-t to-green-800 from-green-900">
-    <div className="w-[98vw] md:w-[95vw] lg:relative lg:w-full h-full p-2 rounded-sm absolute md:translate-y-0 md:rounded-0 md:bg-primary flex justify-between lg:bottom-0 bottom-20 z-50 bg-linear-to-t to-zinc-800 from-zinc-900">
+    <div className="w-full h-full p-2 rounded-sm relative md:rounded-0 md:bg-primary flex justify-between z-50 bg-linear-to-t to-zinc-800 from-zinc-900">
       <div className="h-full w-max p-2 flex gap-2 items-center">
         <div className="h-10">
           <img

@@ -7,6 +7,8 @@ import AsideLeft from "../layout/AsideLeft";
 import AsideRight from "../layout/AsideRight";
 import HeaderLayout from "../layout/HeaderLayout";
 import FooterLayout from "../layout/FooterLayout";
+import Snowfall from "react-snowfall";
+import { UseEffectsContext } from "../contexts/EffectsContext";
 
 const links = [
   { to: "/", label: "Home", icon: <MdHome size={20} /> },
@@ -46,8 +48,8 @@ const breaks = {
 };
 
 function Layout() {
-  // const [searchParams, setSearchParams] = useSearchParams();
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const { effectsEnabled } = UseEffectsContext();
   const [notWidthLg, setNotWidthLg] = useState(false);
 
   const verificarBreak = (width) => {
@@ -80,7 +82,7 @@ function Layout() {
 
 
   return (
-    <div className="bg-zinc-950 grid grid-rows-[10%_80%_10%] grid-cols-[100%] justify-between w-screen h-dvh max-h-dvh">
+    <div className="bg-zinc-950 grid grid-rows-[10%_minmax(0,1fr)_auto] lg:grid-rows-[10%_80%_10%] grid-cols-[100%] justify-between w-screen h-dvh max-h-dvh">
       <HeaderLayout
         linksLg={linksLg}
         linksNavBar={linksNavBar}
@@ -95,6 +97,8 @@ function Layout() {
       </main>
       <FooterLayout links={links} notWidthLg={notWidthLg}/>
       {/* <Navbar links={links} className="w-full! justify-around" position="BOTTOM" /> */}
+         {effectsEnabled && <Snowfall snowflakeCount={200} />}
+
     </div>
   );
 }

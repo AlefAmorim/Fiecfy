@@ -3,9 +3,8 @@ import Navbar from "../components/Navbar";
 import Banner from "../components/Banner";
 import Button from "../components/Button";
 import Player from "../components/Player/Player";
-import { useContext, useEffect, useState } from "react";
+import { useContext } from "react";
 import UserContext from "../contexts/UserContext";
-import PlaylistContext from "../contexts/PlaylistContext";
 
 function FooterLayout({
   links, 
@@ -15,14 +14,7 @@ function FooterLayout({
   const { user } = useContext(UserContext);
 
     return (
-      <div className="w-full relative flex justify-center bg-transparent">
-        {notWidthLg &&
-        <Navbar
-          links={links}
-          className="w-full! justify-center -translate-y-1 relative! m-auto bottom-2! gap-5! animate-slideUp"
-          position="BOTTOM"
-        />
-        }
+      <div className="w-full relative flex flex-col lg:flex-row justify-center bg-transparent">
         {
           user 
           ?
@@ -37,6 +29,13 @@ function FooterLayout({
               <Button clickHandler={()=> navigate("/Singup")} className="w-100 h-10 hover:scale-103 flex p-3 items-center font-bold bg-zinc-100 hover:bg-zinc-200 text-sm  text-zinc-800" label="Sign up free"/>
             </Banner>
           </div>)}
+        {notWidthLg &&
+        <Navbar
+          links={links}
+          className="w-full! justify-center m-auto gap-5! animate-slideUp"
+          position="BOTTOM"
+        />
+        }
       </div>
     )
 }

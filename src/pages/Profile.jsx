@@ -4,11 +4,14 @@ import getFileUrl from "../utils/getFileUrl";
 import { SiGooglephotos } from "react-icons/si";
 import Button from "../components/Button";
 import { IoLogOutOutline, IoSaveOutline } from "react-icons/io5";
+import { FaCheck } from "react-icons/fa6";
+import CheckboxCircle from "../components/CheckboxCircle";
 import InputLabel from "../components/InputLabel";
 import { updateUser, upload } from "../services/apiUsers";
 import { notify } from "../utils/alert";
 import { logout } from "../services/apiAuth";
 import { useNavigate, useOutletContext } from "react-router";
+import { UseEffectsContext } from "../contexts/EffectsContext";
 
 const filed_edit = [
   {
@@ -37,6 +40,13 @@ const filed_edit = [
   },
 ];
 
+const toggleCheckedStyle = `
+has-checked:after:hidden
+has-checked:bg-green-500
+has-checked:border-green-500
+has-checked:text-zinc-900
+`;
+
 const defaultData = {
   name: "",
   password: "",
@@ -46,11 +56,13 @@ const defaultData = {
 
 function Profile() {
   const { user, setUser } = useContext(UserContext);
+  const { effectsEnabled, setEffectsEnabled } = UseEffectsContext();
   const { notWidthLg } = useOutletContext();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState(defaultData);
   const [errors, setErrors] = useState(defaultData);
+  // const [effectsEnabled, setEffectsEnabled] = useState(localStorage.getItem("effectsEnabled"));
 
   useEffect(() => {
     const setUserData = () => {
@@ -107,6 +119,12 @@ function Profile() {
     return true;
   };
 
+  const handleEffectCheck = (e) => {
+    const { checked } = e.target;
+    localStorage.setItem("effectsEnabled", checked);
+    setEffectsEnabled(checked);
+  }
+
   const submitHandler = async (e) => {
     e.preventDefault();
     const valid = validateFields();
@@ -155,15 +173,34 @@ function Profile() {
             Playlists
           </p>
         </div>
-        <Button
-          icon={<IoLogOutOutline size={20} />}
-          label="Logout"
-          clickHandler={onLogout}
-          title="Logout"
-          id="logout"
-          name="logout"
-          className="text-zinc-300 gap-3 border-zinc-300 border-2 self-center"
-        />
+        <div className="flex flex-wrap gap-4 items-center justify-center">
+          <Button
+            icon={<IoLogOutOutline size={20} />}
+            label="Logout"
+            clickHandler={onLogout}
+            title="Logout"
+            id="logout"
+            name="logout"
+            className="text-zinc-300 gap-3 border-zinc-300 border-2 self-center"
+          />
+          <CheckboxCircle
+            id="feature"
+            name="feature"
+            title="Enable effects"
+            label="Enable effects"
+            labelStyle="text-zinc-300 font-semibold cursor-pointer"
+            className="border-zinc-300 text-zinc-300"
+            checkedClassName={toggleCheckedStyle}
+            inputClassname="absolute"
+            checked={effectsEnabled}
+            checkHandler={handleEffectCheck}
+            icon={
+              effectsEnabled && (
+                <FaCheck size={12} className="pointer-events-none" />
+              )
+            }
+          />
+        </div>
       </section>
       <section className="p-3 text-zinc-100">
         <form onSubmit={submitHandler} className="grid md:grid-cols-2 gap-3">
