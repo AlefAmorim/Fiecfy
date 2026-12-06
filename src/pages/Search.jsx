@@ -14,6 +14,8 @@ import { listSongs } from "../services/apiSongs";
 import { notify } from "../utils/alert";
 import SkeletonArtist from "../components/Skeletons/SkeletonArtist";
 import SkeletonMusic from "../components/Skeletons/SkeletonMusic";
+import { useCardClick } from "../hooks/useCardClick";
+import BannerPlaylist from "../components/Banners/BannerPlaylist";
 
 function Search() {
    const { term, searchHandler } = useSearchTerm(true);
@@ -22,6 +24,7 @@ function Search() {
    const [artists, setArtists] = useState([]);
    const [songs, setSongs] = useState([]);
    const [loading, setLoading] = useState(true);
+   const { cardClickFn, closeBanner, playlist, showBanner } = useCardClick();
 
    const fetchGenres = async () => {
       let genresData = await listGenres();
@@ -33,7 +36,7 @@ function Search() {
    useEffect(() => {
       const fetchResults = async () => {
          if (!term) return;
-        //  setLoading(true);
+         //  setLoading(true);
          const responsePlaylists = await listPublicPlaylists(term);
          const responseArtists = await listArtists(term);
          const responseSongs = await listSongs(term);
@@ -41,14 +44,14 @@ function Search() {
             responsePlaylists.error ||
             responseArtists.error ||
             responseSongs.error;
-            if (error) {
-              notify("error", error);
-            }
-            
-            setPlaylists(responsePlaylists[0] || []);
-            setArtists(responseArtists[0] || []);
-            setSongs(responseSongs[0] || []);
-            setLoading(false);
+         if (error) {
+            notify("error", error);
+         }
+
+         setPlaylists(responsePlaylists[0] || []);
+         setArtists(responseArtists[0] || []);
+         setSongs(responseSongs[0] || []);
+         setLoading(false);
       };
       fetchResults();
    }, [term]);
@@ -112,6 +115,7 @@ function Search() {
                               img={getImageUrl(playlist.picture_url)}
                               alt={`Image playlist ${playlist.name}`}
                               key={playlist.id}
+                              onBtnClick={() => cardClickFn(playlist)}
                            />
                         ))
                      ) : (
@@ -165,6 +169,7 @@ function Search() {
                ))
             )}
          </section>
+         <BannerPlaylist closeBanner={closeBanner} playlist={playlist} showBanner={showBanner} />
       </section>
    );
 }

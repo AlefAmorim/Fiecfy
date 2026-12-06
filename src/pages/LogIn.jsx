@@ -8,6 +8,8 @@ import { login } from "../services/apiAuth";
 import { notify } from "../utils/alert";
 import { Toaster } from "sonner";
 import UserContext from "../contexts/UserContext";
+import BackHomeButton from "../components/BackHomeButton";
+
 function LogIn() {
   const navigate = useNavigate();
   const { setUser } = useContext(UserContext);
@@ -53,6 +55,7 @@ function LogIn() {
 
   return (
     <section className="min-h-screen bg-[#242424] flex flex-col items-center gap-5 justify-center p-5">
+      <BackHomeButton />
       <div className="flex justify-center flex-col items-center gap-3">
         <Logo withName={false} />
         <h1 className="text-white text-center font-extrabold text-4xl">

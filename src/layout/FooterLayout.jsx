@@ -28,7 +28,7 @@ function FooterLayout({
           ?
             <Player />
           :
-          (<div className="m-1 w-full">
+          !notWidthLg && (<div className="m-1 w-full">
             <Banner bannerStyle="2" clickHandle={() => navigate("/SingUp")} className="rounded-md p-2 pl-3 pr-4 flex gap-2 justify-between items-center text-white">
               <div>
                 <h3 className="font-semibold">Preview Fiecfy</h3>

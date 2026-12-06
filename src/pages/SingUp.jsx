@@ -7,6 +7,7 @@ import { MdCheck } from "react-icons/md";
 import { verifyPassword } from "../utils/verifypassword";
 import { register } from "../services/apiAuth";
 import { notify } from "../utils/alert";
+import BackHomeButton from "../components/BackHomeButton";
 
 const passConditions = [
   "1 letter upper and lower case",
@@ -69,6 +70,7 @@ function SingUp() {
 
   return (
     <section className="min-h-screen bg-[#242424] flex flex-col items-center gap-5 justify-center p-5">
+      <BackHomeButton />
       <div className="flex justify-center flex-col items-center gap-3">
         <Logo withName={false} />
         <h1 className="text-white text-center font-extrabold text-4xl">

@@ -89,7 +89,7 @@ function Layout() {
       <main className="bg-zinc-950 lg:p-1 w-full flex gap-2 lg:grid lg:grid-cols-[auto_1fr_auto] lg:transition-[grid-template-columns]">
         <AsideLeft />
         {/* <section className=" overflow-y-auto"> */}
-        <Outlet /> {/* Renderiza a página da rota  */}
+        <Outlet context={{notWidthLg}}/> {/* Renderiza a página da rota  */}
         {/* </section> */}
         <AsideRight />
       </main>
