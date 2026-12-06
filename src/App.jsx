@@ -1,20 +1,20 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router";
+import Layout from "./components/Layout";
+import Protected from "./components/Protected";
+import Auth from "./components/Auth";
 import Home from "./pages/Home";
 import Search from "./pages/Search";
-import Layout from "./components/Layout";
 import LogIn from "./pages/LogIn";
 import SingUp from "./pages/SingUp";
-import { useContext, useState } from "react";
-import UserContext from "./contexts/UserContext";
-import Auth from "./components/Auth";
-import { Toaster } from "sonner";
-import PlaylistContext from "./contexts/PlaylistContext";
 import Profile from "./pages/Profile";
-import PlaylistDetails from "./pages/PlaylistDetails";
-import Protected from "./components/Protected";
-import { UserPlaylistProvider } from "./contexts/UserPlaylistsContext";
-import PlaylistsUser from "./pages/UserLibrary";
+import NotFound from "./pages/NotFound";
 import UserLibrary from "./pages/UserLibrary";
+import PlaylistDetails from "./pages/PlaylistDetails";
+import UserContext from "./contexts/UserContext";
+import { UserPlaylistProvider } from "./contexts/UserPlaylistsContext";
+import PlaylistContext from "./contexts/PlaylistContext";
+import { useState } from "react";
+import { Toaster } from "sonner";
 
 function App() {
   const [user, setUser] = useState(0);
@@ -29,7 +29,7 @@ function App() {
             element={
               <Auth>
                 <UserPlaylistProvider>
-                  <PlaylistContext value={{playlist, setPlaylist}}>
+                  <PlaylistContext value={{ playlist, setPlaylist }}>
                     <Layout />
                   </PlaylistContext>
                 </UserPlaylistProvider>
@@ -39,14 +39,17 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/Search" element={<Search />} />
             {
-              <Route element={<Protected/>}>
+              <Route element={<Protected />}>
                 <Route path="/Profile" element={<Profile />} />
-                <Route path="/Playlist/Details/:id" element={<PlaylistDetails />} />
+                <Route
+                  path="/Playlist/Details/:id"
+                  element={<PlaylistDetails />}
+                />
                 <Route path="/Library" element={<UserLibrary />} />
               </Route>
             }
+            <Route path="*" element={<NotFound />} />
           </Route>
-          {/* </Auth> */}
         </Routes>
       </UserContext>
       <Toaster position="top-center" />

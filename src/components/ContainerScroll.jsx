@@ -13,10 +13,10 @@ function ContainerScroll({ children, hasScrollButtons = false }) {
 
   const definirMaxScroll = () => {
       const { current } = containerRef;
-      const { width } = current.getBoundingClientRect();
       const { length } = current.children;
-      const max = current.scrollWidth - width;
-      const maxScrollValue = max / length; // Divide o comprimento do container pela quantidade de elementos
+      const max = current.scrollWidth;
+      console.log(current)
+      const maxScrollValue = max / length * 3; // Divide o comprimento do container pela quantidade de elementos
       setMaxWidth(max);
       setMaxScroll(maxScrollValue);
     }
@@ -24,30 +24,21 @@ function ContainerScroll({ children, hasScrollButtons = false }) {
   
 
   useEffect(() => {
-    // const definirMaxScroll = () => {
-    //   const { current } = containerRef;
-    //   const { width } = current.getBoundingClientRect();
-    //   const { length } = current.children;
-    //   const max = current.scrollWidth - width;
-    //   const maxScrollValue = max / length; // Divide o comprimento do container pela quantidade de elementos
-    //   setMaxWidth(max);
-    //   setMaxScroll(maxScrollValue);
-    // };
-    window.addEventListener("resize", () => {
-     definirMaxScroll();
+    containerRef.current.addEventListener("resize", () => {
+      definirMaxScroll();
     })
     definirMaxScroll();
-  }, []);
+  }, [containerRef]);
 
   const scroll = (e) => {
     const { current } = containerRef;
     const { id } = e.target;
     const pos =
       id === "left"
-        ? current.scrollLeft - maxScroll
-        : current.scrollLeft + maxScroll;
+        ? Math.max(current.scrollLeft - maxScroll, 0)
+        : Math.min(current.scrollLeft + maxScroll, maxWidth);
     current.scrollTo({
-      left: pos + 100,
+      left: pos,
       behavior:"smooth"
     });
     if (id === "left" && pos <= 0) {

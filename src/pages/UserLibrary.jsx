@@ -1,5 +1,3 @@
-import { FaPlus } from "react-icons/fa6";
-import Button from "../components/Button";
 import { UseUserPlaylistContext } from "../contexts/UserPlaylistsContext";
 import Card from "../components/Card";
 import getImageUrl from "../utils/getImgUrl";

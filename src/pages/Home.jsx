@@ -16,6 +16,7 @@ import Banner from "../components/Banner";
 import { createPortal } from "react-dom";
 import { NavLink, useNavigate } from "react-router";
 import Button from "../components/Button";
+import { listSongs } from "../services/apiSongs";
 
 const itemsFooter = [
   {
@@ -106,23 +107,28 @@ function Home() {
   const [loading, setLoading] = useState(true);
   const [showBanner, setShowBanner] = useState(false);
   const [playlists, setPlaylists] = useState([]);
+  const [songs, setSongs] = useState([]);
   const [artists, setArtists] = useState([]);
   const { playlist, setPlaylist } = useContext(PlaylistContext);
   const { user } = useContext(UserContext);
 
   const fetchArtists = async () => {
-    const [dataArtists] = await listArtists();
-    if (dataArtists.message) notify("error", dataArtists.message);
-    return dataArtists;
+    const dataArtists = await listArtists();
+    if (dataArtists?.error) notify("error", dataArtists.error);
+    return dataArtists[0];
   };
   const fetchPlaylists = async () => {
-    const [dataPlaylists] = await listPublicPlaylists();
-    if (dataPlaylists.message) notify("error", dataPlaylists.message);
-    return dataPlaylists;
+    const dataPlaylists = await listPublicPlaylists();
+    if (dataPlaylists?.error) notify("error", dataPlaylists.error);
+    return dataPlaylists[0];
+  };
+  const fetchSongs = async () => {
+    const dataSongs = await listSongs();
+    if (dataSongs?.error) notify("error", dataSongs.error);
+    return dataSongs[0];
   };
 
   const redirect = (playlist) => {
-    // setPlaylist(playlist);
     navigate(`/Playlist/Details/${playlist.id}`,);
   }
 
@@ -137,6 +143,7 @@ function Home() {
     const fetchDatas = async () => {
       setPlaylists(await fetchPlaylists());
       setArtists(await fetchArtists());
+      setSongs(await fetchSongs());
       setLoading(false);
     };
     fetchDatas();
@@ -146,10 +153,29 @@ function Home() {
     // <section className="animate-fadeIn lg:rounded-md bg-linear-to-t from-primary from-70% to-[#242424] bg-local overflow-y-scroll pl-4 pt-4 pb-4 max-h-[90dvh] lg:max-h-[70dvh]">
     <section className="animate-fadeIn default-round-lg bg-gradient-black bg-local overflow-y-scroll pl-4 pt-4 pb-4 h-full">
       <section className="pt-3">
+        <h2 className=" w-full h-full pl-2 font-bold text-xl text-zinc-100">
+          Popular Songs
+        </h2>
+        <ContainerScroll hasScrollButtons={true}>
+          {loading ? (
+            <SkeletonMusic />
+          ) : (
+            songs.map((song) => (
+              <Card
+                alt={`Image song ${song.title}`}
+                img={getImageUrl(song.cover_image)}
+                title={song.title}
+                key={song.id}
+                // onBtnClick={()=> cardClick(artist)}
+              />
+            ))
+          )}
+        </ContainerScroll>
+      </section>
+      <section className="pt-3">
         <h2 className="w-full h-full pl-2 text-xl font-bold text-zinc-100">
           Popular Playlists
         </h2>
-        {/* Trends */}
         <ContainerScroll hasScrollButtons={true}>
           {loading ? (
             <SkeletonMusic />

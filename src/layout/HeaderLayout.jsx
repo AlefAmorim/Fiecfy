@@ -1,4 +1,4 @@
-import { NavLink, useNavigate, useParams, useSearchParams } from "react-router";
+import { NavLink, useNavigate } from "react-router";
 import Header from "../components/Header";
 import Logo from "../components/Logo";
 import { FiSearch } from "react-icons/fi";
@@ -41,8 +41,8 @@ function HeaderLayout({ linksNavBar, linksLg, notWidthLg }) {
               placeholder="What do you want to play?"
               id="term"
               onChange={(e) => {
+                  navigate("/Search");
                 searchHandler(e);
-                navigate("/Search");
               }}
             />
             <span className="w-px bg-zinc-400 h-8" />
@@ -63,7 +63,6 @@ function HeaderLayout({ linksNavBar, linksLg, notWidthLg }) {
           </div>
         </div>
       </div>
-      {/* <InputLabel icon={<FiSearch size={20}/>} placeholder="What do you want to play?" className="bg-zinc-600! font-medium rounded-full!"/> */}
       <div className="h-full">
         {user ? (
           <ProfileArea />

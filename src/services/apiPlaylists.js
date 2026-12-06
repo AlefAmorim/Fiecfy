@@ -1,48 +1,55 @@
-import api from './api.js';
+import api from "./api.js";
 
-const defaultObjError = { message: "Internal server error" };
+const defaultObjError = { error: "Internal server error" };
 
 export async function listPlaylistsUser() {
-    try {
-        const response = await api.get("/playlists/list-playlists-user");
-        const { data } = response;
+  try {
+    const response = await api.get("/playlists/list-playlists-user");
+    const { data } = response;
 
-        return data;
-    } catch {
-        // const { data } = error.response || defaultObjError;
-        return [];
-    }
+    return data;
+  } catch (error) {
+    console.log(error);
+    const { data } = error.response || null;
+    return data || defaultObjError;
+  }
 }
 
 export async function listPublicPlaylists(query) {
-    try {
-        const response = await api.get(`/playlists/list-public-playlists?limit=20${query ? `&term=${query}` : ""}`);
-        const { data } = response;
-        return data;
-    } catch (error) {
-        const { data } = error.response || defaultObjError;
-        return data;
-    }
+  try {
+    const response = await api.get(
+      `/playlists/list-public-playlists?limit=20${query ? `&term=${query}` : ""}`,
+    );
+    const { data } = response;
+    return data;
+  } catch (error) {
+    console.log(error);
+    const { data } = error.response || null;
+    return data || defaultObjError;
+  }
 }
 
 export async function createPlaylist(playlistData) {
-    try {
-        const response = await api.post("/playlists/create-playlist", playlistData);
-        const { data } = response;
-        return data;
-    } catch (error) {
-        const { data } = error.response || defaultObjError;
-        return data;
-    }
+  try {
+    const response = await api.post("/playlists/create-playlist", playlistData);
+    const { data } = response;
+    return data;
+  } catch (error) {
+    console.log(error);
+    const { data } = error.response || null;
+    return data || defaultObjError;
+  }
 }
 
 export async function getPlaylistById(id) {
-    try {
-        const response = await api.get(`/playlists/get-playlist/${Number(id)}`);
-        const { data } = response;
+  try {
+    const response = await api.get(`/playlists/get-playlist/${Number(id)}`);
+    const { data } = response;
 
-        return data;
-    } catch {
-        return null;
-    }
+    return data;
+  } catch (error) {
+    console.log(error);
+    const { data } = error.response || null;
+    return data || defaultObjError;
+  }
 }

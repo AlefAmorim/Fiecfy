@@ -1,9 +1,5 @@
 import { useContext } from "react";
 import UserContext from "../contexts/UserContext";
-import { upload } from "../services/apiUsers";
-import { notify } from "../utils/alert";
-import InputLabel from "./InputLabel";
-import { PiGooglePhotosLogo } from "react-icons/pi";
 import getImageUrl from "../utils/getImgUrl";
 import { useNavigate } from "react-router";
 
