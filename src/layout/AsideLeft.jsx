@@ -55,7 +55,7 @@ const cardsAside = [
 
 function AsideLeft() {
   const navigate = useNavigate();
-  const { playlistsUser } = UseUserPlaylistContext();
+  const { playlistsUser, refreshPlaylists } = UseUserPlaylistContext();
   const { user } = useContext(UserContext);
   const { setPlaylist } = useContext(PlaylistContext);
   const [hidden, setHidden] = useState(true);
@@ -67,15 +67,16 @@ function AsideLeft() {
     e.preventDefault();
     setLoading(true);
 
-    try {
       const formData = new FormData(e.target);
       formData.append("user_id", user.id);
       const response = await createPlaylist(formData);
-      if (response.message) notify("success", response.message);
-    } catch (error) {
-      if (error.message) notify("error", error.message);
-    }
+      if (response.error) notify("error", response.error)
+      else {
+      notify("success", response.message);
+        refreshPlaylists();
+      }
     setLoading(false);
+    setModalOpen(modalOpen);
   };
 
   const closeModal = () => {

@@ -8,17 +8,21 @@ export function UserPlaylistProvider({ children }) {
   const { user } = useContext(UserContext);
   const [playlistsUser, setPlaylistsUser] = useState([]);
 
+  const getPlaylists = async () => {
+    const [response] = await listPlaylistsUser();
+    setPlaylistsUser(response);
+  }
+
+  const refreshPlaylists = () => getPlaylists();
+  
   useEffect(() => {
-    const getPlaylists = async () => {
-      const [response] = await listPlaylistsUser();
-      console.log(response)
-      setPlaylistsUser(response);
-    }
-    getPlaylists();
+    (() => {
+      getPlaylists();
+    })();
   }, [user]);
 
   return (
-    <UserPlaylistContext value={{ playlistsUser, setPlaylistsUser }}>
+    <UserPlaylistContext value={{ playlistsUser, setPlaylistsUser, refreshPlaylists }}>
       {children}
     </UserPlaylistContext>
   );

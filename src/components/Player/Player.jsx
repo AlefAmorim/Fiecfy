@@ -1,5 +1,4 @@
 import { useContext, useEffect, useRef, useState } from "react";
-import imagem from "../../assets/images/defaults/imagem-card-default.png";
 import CheckboxCircle from "../CheckboxCircle";
 import { FaCheck, FaPlus } from "react-icons/fa6";
 import {
@@ -18,6 +17,8 @@ import {
 import styles from "./Player.module.css";
 import PlaylistContext from "../../contexts/PlaylistContext";
 import getImageUrl from "../../utils/getImgUrl";
+import ModalSaveSong from "../Modais/ModalSaveSong";
+import {  UseUserPlaylistContext } from "../../contexts/UserPlaylistsContext";
 
 const checkedStyle = `
 has-checked:after:hidden
@@ -26,6 +27,8 @@ has-checked:border-green-500
 has-checked:text-zinc-900
 trasition-colors
 `;
+const btnPassMuysicStyle =`cursor-pointer text-zinc-500 h-max p-1 w-max hover:bg-zinc-400/20 rounded-full disabled:cursor-not-allowed disabled:bg-transparent disabled:text-zinc-500/10`
+
 
 function Player() {
   const [paused, setPaused] = useState(true);
@@ -39,6 +42,8 @@ function Player() {
   const [volume, setVolume] = useState(50);
   const audioRef = useRef();
   const { playlist } = useContext(PlaylistContext);
+  const { refreshPlaylists } = UseUserPlaylistContext();
+  const [modalSaveOpen, setModalSaveOpen] = useState(false);
 
   const formatDuration = (durationSeconds) => {
     const min = Math.floor(durationSeconds / 60)
@@ -134,9 +139,8 @@ function Player() {
     setPaused(!paused);
   };
 
-  const checkHandler = (e) => {
-    const { checked } = e.target;
-    setSaved(checked);
+  const checkHandler = () => {
+    setModalSaveOpen(true);
   };
 
   return (
@@ -182,7 +186,8 @@ function Player() {
             title="back"
             id="backward"
             onClick={passSong}
-            className="cursor-pointer text-zinc-500 h-max p-1 w-max hover:bg-zinc-400/20 rounded-full"
+            disabled={currentSong === songs[0]}
+            className={`${btnPassMuysicStyle}`}
           >
             <PiCaretLineLeftFill className="pointer-events-none" size={25} />
           </button>
@@ -198,7 +203,8 @@ function Player() {
             title="advance"
             id="forward"
             onClick={passSong}
-            className="cursor-pointer text-zinc-500 h-max p-1 w-max hover:bg-zinc-400/20 rounded-full"
+            disabled={currentSong === songs[songs.length-1]}
+            className={`${btnPassMuysicStyle}`}
           >
             <PiCaretLineRightFill className="pointer-events-none" size={25} />
           </button>
@@ -250,6 +256,7 @@ function Player() {
           <span className="text-white text-sm font-semibold">{volume}</span>
         </div>
       </div>
+      <ModalSaveSong closeHandler={() => setModalSaveOpen(!modalSaveOpen)} song={currentSong} open={modalSaveOpen} onSaved={refreshPlaylists}/>
     </div>
   );
 }

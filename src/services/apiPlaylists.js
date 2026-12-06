@@ -53,3 +53,16 @@ export async function getPlaylistById(id) {
     return data || defaultObjError;
   }
 }
+
+export async function addSongToPlaylist(song_id, playlist_id) {
+  try {
+    const response = await api.post(`/playlists/add-song-playlist/${Number(playlist_id)}`, {song_id});
+    const { data } = response;
+
+    return data;
+  } catch (error) {
+    console.log(error);
+    const { data } = error.response || null;
+    return data || defaultObjError;
+  }
+}

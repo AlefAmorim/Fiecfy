@@ -4,21 +4,17 @@ import { RiTwitterXLine } from "react-icons/ri";
 import Card from "../components/Card";
 import ContainerScroll from "../components/ContainerScroll";
 import SkeletonMusic from "../components/Skeletons/SkeletonMusic";
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import SkeletonArtist from "../components/Skeletons/SkeletonArtist";
 import { listPublicPlaylists } from "../services/apiPlaylists";
 import { notify } from "../utils/alert";
 import getImageUrl from "../utils/getImgUrl";
 import { listArtists } from "../services/apiArtists";
-import PlaylistContext from "../contexts/PlaylistContext";
-import UserContext from "../contexts/UserContext";
-import Banner from "../components/Banner";
-import { createPortal } from "react-dom";
-import { NavLink, useNavigate, useOutletContext } from "react-router";
-import Button from "../components/Button";
+import { useNavigate, useOutletContext } from "react-router";
 import { listSongs } from "../services/apiSongs";
 import { useCardClick } from "../hooks/useCardClick";
 import BannerPlaylist from "../components/Banners/BannerPlaylist";
+import imagem_random from '../assets/images/defaults/imagem-card-default.png';
 
 const itemsFooter = [
   {
@@ -104,6 +100,12 @@ const itemsFooter = [
   },
 ];
 
+const randomPlaylist = {
+  name: "Random",
+  picture_url:import.meta.env.VITE_URL_RANDOM_PLAYLIST,
+  id: 0
+};
+
 function Home() {
   const navigate = useNavigate();
   const { notWidthLg } = useOutletContext();
@@ -134,6 +136,9 @@ function Home() {
     navigate(`/Playlist/Details/${playlist.id}`,);
   }
 
+  const cardSongClick = (song) => {
+    cardClickFn({...randomPlaylist, songs:[song]});
+  }
 
   useEffect(() => {
     const fetchDatas = async () => {
@@ -162,7 +167,7 @@ function Home() {
                 img={getImageUrl(song.cover_image)}
                 title={song.title}
                 key={song.id}
-                // onBtnClick={()=> cardClick(artist)}
+                onBtnClick={true ?()=> cardSongClick(song) : null}
               />
             ))
           )}

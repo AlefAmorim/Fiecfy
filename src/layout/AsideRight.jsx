@@ -26,7 +26,7 @@ function AsideRight() {
     // <Aside className={`lg:animate-slideLeft justify-center relative p-3 ${hidden?"w-[5%]! hover:w-[6%]!":"w-[30%]!"}`}>
     <Aside
       className={
-        `lg:animate-slideLeft justify-center relative p-3 w-max overflow-y-auto` /*${hidden?"w-[30%]! ":"w-full!"}`*/
+        `lg:animate-slideLeft justify-center relative p-3 w-full overflow-y-auto` /*${hidden?"w-[30%]! ":"w-full!"}`*/
       }
     >
       <Button
