@@ -4,7 +4,7 @@ import InputLabel from "../components/InputLabel";
 import { FiSearch } from "react-icons/fi";
 import { useEffect, useState } from "react";
 import { listGenres } from "../services/apiGenres";
-import getImageUrl from "../utils/getImgUrl";
+import getFileUrl from "../utils/getFileUrl";
 import SkeletonGenreCard from "../components/Skeletons/SkeletonGenre";
 import { listPublicPlaylists } from "../services/apiPlaylists";
 import { listArtists } from "../services/apiArtists";
@@ -89,7 +89,7 @@ function Search() {
                         songs.map((song) => (
                            <Card
                               title={song.title}
-                              img={getImageUrl(song.cover_image)}
+                              img={getFileUrl(song.cover_image)}
                               alt={`Image song ${song.title}`}
                               key={song.id}
                            />
@@ -112,7 +112,7 @@ function Search() {
                         playlists.map((playlist) => (
                            <Card
                               title={playlist.name}
-                              img={getImageUrl(playlist.picture_url)}
+                              img={getFileUrl(playlist.picture_url)}
                               alt={`Image playlist ${playlist.name}`}
                               key={playlist.id}
                               onBtnClick={() => cardClickFn(playlist)}
@@ -137,7 +137,7 @@ function Search() {
                            <Card
                               title={artist.name}
                               classImg="rounded-full!"
-                              img={getImageUrl(artist.profile_pic_url)}
+                              img={getFileUrl(artist.profile_pic_url)}
                               alt={`Image artist ${artist.name}`}
                               key={artist.id}
                            />
@@ -159,7 +159,7 @@ function Search() {
                genres.map((genre) => (
                   <Card
                      key={genre.id}
-                     img={getImageUrl(genre.cover_image)}
+                     img={getFileUrl(genre.cover_image)}
                      title={genre.name}
                      styleObj={{ backgroundColor: genre.hex_cover_bg }}
                      className={`${genre.hex_cover_bg ? "" : "bg-green-600!"} w-full! relative! rounded-lg! overflow-hidden cursor-pointer transition-colors`}

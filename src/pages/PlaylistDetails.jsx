@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import PlaylistContext from "../contexts/PlaylistContext";
-import getImageUrl from "../utils/getImgUrl";
+import getFileUrl from "../utils/getFileUrl";
 import Card from "../components/Card";
 import { TbExplicit, TbExplicitOff } from "react-icons/tb";
 import { FiClock } from "react-icons/fi";
@@ -49,7 +49,7 @@ function PlaylistDetails() {
             <div className="lg:w-1/4 h-full rounded-md">
               <img
                 className="rounded-md"
-                src={getImageUrl(playlistDetails.picture_url)}
+                src={getFileUrl(playlistDetails.picture_url)}
                 alt={`Image playlist ${playlistDetails.name}`}
               />
             </div>

@@ -1,6 +1,6 @@
 import { UseUserPlaylistContext } from "../contexts/UserPlaylistsContext";
 import Card from "../components/Card";
-import getImageUrl from "../utils/getImgUrl";
+import getFileUrl from "../utils/getFileUrl";
 
 function UserLibrary() {
   const { playlistsUser } = UseUserPlaylistContext();
@@ -17,7 +17,7 @@ function UserLibrary() {
             <Card 
               cardStyle="playlist"
               alt={`Image playlist ${playlist.name}`}
-              img={getImageUrl(playlist.picture_url)}
+              img={getFileUrl(playlist.picture_url)}
               title={playlist.name}
               classTitle="lg:hidden"
               classImg="lg:w-full lg:h-full"

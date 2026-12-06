@@ -5,7 +5,7 @@ import { useContext, useState } from "react";
 import { IoIosArrowBack } from "react-icons/io";
 import Aside from "../components/Aside";
 import PlaylistContext from "../contexts/PlaylistContext";
-import getImageUrl from "../utils/getImgUrl";
+import getFileUrl from "../utils/getFileUrl";
 import Card from "../components/Card";
 
 const painelHiddenBtnStyle = `
@@ -47,7 +47,7 @@ function AsideRight() {
             <div className="w-full flex justify-center">
               <img
                 className="rounded-xl"
-                src={getImageUrl(playlist.picture_url)}
+                src={getFileUrl(playlist.picture_url)}
                 alt={`Image playlist ${playlist.name}`}
               />
             </div>

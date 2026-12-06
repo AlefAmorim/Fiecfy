@@ -25,18 +25,15 @@ function LogIn() {
   const handleLogin = async (e) => {
     setLoading(true);
     e.preventDefault();
-    try {
       const response = await login(form);
-      setUser(response.data);
-      localStorage.setItem("tkn", response.tkn);
-      notify("success", "Login efetuado com sucesso!");
-      navigate("/");
-    } catch (error) {
-      console.error(error);
-      notify("error", "Falh ao realizar login");
-    } finally {
+      if (response.error) notify("error", response.error);
+      else {
+        setUser(response.data);
+        localStorage.setItem("tkn", response.tkn);
+        notify("success", response.message || "Login efetuado com sucesso!");
+        navigate("/");
+      }
       setLoading(false);
-    }
   };
 
   const handleChange = (e) => {

@@ -7,7 +7,7 @@ import { useContext, useState } from "react";
 import PlaylistContext from "../contexts/PlaylistContext";
 import UserContext from "../contexts/UserContext";
 import { createPlaylist } from "../services/apiPlaylists";
-import getImageUrl from "../utils/getImgUrl";
+import getFileUrl from "../utils/getFileUrl.js";
 import ModalCreatePlaylist from "../components/Modais/ModalCreatePlaylist";
 import { LuPanelLeftClose, LuPanelLeftOpen } from "react-icons/lu";
 import { notify } from "../utils/alert.js";
@@ -125,7 +125,7 @@ function AsideLeft() {
           ? playlistsUser.map((playlist, idx) => (
               <Card
                 key={idx}
-                img={getImageUrl(playlist.picture_url)}
+                img={getFileUrl(playlist.picture_url)}
                 className="p-2 text-xs!  max-w-full bg-transparent! hover:bg-zinc-950/40! cursor-pointer"
                 classImg="w-15! h-15!"
                 alt={`Image playlist ${playlist.name}`}

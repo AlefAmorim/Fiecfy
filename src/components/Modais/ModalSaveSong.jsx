@@ -7,7 +7,7 @@ import ModalCreatePlaylist from "./ModalCreatePlaylist";
 import { UseUserPlaylistContext } from "../../contexts/UserPlaylistsContext";
 import { addSongToPlaylist } from "../../services/apiPlaylists";
 import { notify } from "../../utils/alert";
-import getImageUrl from "../../utils/getImgUrl";
+import getFileUrl from "../../utils/getFileUrl";
 import defaultCover from "../../assets/images/defaults/imagem-card-default.png";
 
 
@@ -70,7 +70,7 @@ function ModalSaveSong({ open, song, closeHandler, onSaved }) {
             <div className="flex items-center gap-3 p-2 rounded-lg bg-zinc-400/10">
               <img
                 className="w-12 h-12 rounded-md object-cover flex-none"
-                src={getImageUrl(song.cover_image || "")}
+                src={getFileUrl(song.cover_image || "")}
                 alt={`Cover image song ${song.title}`}
               />
               <div className="min-w-0">
@@ -114,7 +114,7 @@ function ModalSaveSong({ open, song, closeHandler, onSaved }) {
                   >
                     <img
                       className="w-12 h-12 rounded-md object-cover flex-none"
-                      src={getImageUrl(playlist.picture_url, defaultCover)}
+                      src={getFileUrl(playlist.picture_url, defaultCover)}
                       alt={`Image playlist ${playlist.name}`}
                     />
                     <span className="flex-1 min-w-0">

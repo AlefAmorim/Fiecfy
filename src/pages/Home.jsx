@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import SkeletonArtist from "../components/Skeletons/SkeletonArtist";
 import { listPublicPlaylists } from "../services/apiPlaylists";
 import { notify } from "../utils/alert";
-import getImageUrl from "../utils/getImgUrl";
+import getFileUrl from "../utils/getFileUrl";
 import { listArtists } from "../services/apiArtists";
 import { useNavigate, useOutletContext } from "react-router";
 import { listSongs } from "../services/apiSongs";
@@ -52,11 +52,12 @@ const itemsFooter = [
   {
     title: "Useful links",
     links: [
+      { to: "https://ncs.io/royalty", label:"ncs.io", target_blank: true},
       { to: "/Support", label: "Support" },
       { to: "/App", label: "Free Mobile App" },
       { to: "/PopularCountry", label: "Popular by country" },
       { to: "/TopSongLyrics", label: "Top Song Lyrics" },
-      { to: "/Import", label: "Import your music" },
+      { to: "/Import", label: "Import your music" }
     ],
   },
   {
@@ -164,10 +165,10 @@ function Home() {
             songs.map((song) => (
               <Card
                 alt={`Image song ${song.title}`}
-                img={getImageUrl(song.cover_image)}
+                img={getFileUrl(song.cover_image)}
                 title={song.title}
                 key={song.id}
-                onBtnClick={true ?()=> cardSongClick(song) : null}
+                onBtnClick={song.audio_path ?()=> cardSongClick(song) : null}
               />
             ))
           )}
@@ -184,7 +185,7 @@ function Home() {
             playlists.map((currPlaylist) => (
               <Card
                 alt={`Cover playlist ${currPlaylist.name}`}
-                img={getImageUrl(currPlaylist.picture_url)}
+                img={getFileUrl(currPlaylist.picture_url)}
                 title={currPlaylist.name}
                 key={currPlaylist.id}
                 onBtnClick={() => cardClickFn(currPlaylist)}
@@ -206,7 +207,7 @@ function Home() {
             artists.map((artist) => (
               <Card
                 alt={`Image artist ${artist.name}`}
-                img={getImageUrl(artist.profile_pic_url)}
+                img={getFileUrl(artist.profile_pic_url)}
                 title={artist.name}
                 key={artist.id}
                 classImg="lg:rounded-full!"

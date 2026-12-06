@@ -1,6 +1,6 @@
 import { useContext, useEffect, useState } from "react";
 import UserContext from "../contexts/UserContext";
-import getImageUrl from "../utils/getImgUrl";
+import getFileUrl from "../utils/getFileUrl";
 import { SiGooglephotos } from "react-icons/si";
 import Button from "../components/Button";
 import { IoLogOutOutline, IoSaveOutline } from "react-icons/io5";
@@ -131,7 +131,7 @@ function Profile() {
         <div className="w-full flex justify-center">
           <div className="w-max h-max relative flex justify-center overflow-hidden group cursor-pointer">
             <img
-              src={getImageUrl(user.pic_url || "")}
+              src={getFileUrl(user.pic_url || "")}
               className="w-50 h-50 rounded-full"
               alt="Picture Profile"
             />

@@ -21,6 +21,7 @@ function Footer({ items, className = ""}) {
                     <NavLink
                       className="hover:text-zinc-100 hover:underline"
                       to={link.to}
+                      target={link.target_blank && "_blank"}
                     >
                       {link.label}
                     </NavLink>

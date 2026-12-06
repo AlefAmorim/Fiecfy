@@ -1,7 +1,7 @@
 import { createPortal } from "react-dom";
 import Banner from "../Banner";
 import Button from "../Button";
-import getImageUrl from "../../utils/getImgUrl";
+import getFileUrl from "../../utils/getFileUrl";
 import { NavLink } from "react-router";
 
 function BannerPlaylist({showBanner, closeBanner, playlist}) {
@@ -25,7 +25,7 @@ function BannerPlaylist({showBanner, closeBanner, playlist}) {
                 }
               >
                 <img
-                  src={getImageUrl(playlist?.picture_url || "")}
+                  src={getFileUrl(playlist?.picture_url || "")}
                   alt={`Image playlist ${playlist?.name || ""}`}
                   className="rounded-sm"
                 />

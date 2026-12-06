@@ -16,7 +16,7 @@ import {
 } from "react-icons/fa6";
 import styles from "./Player.module.css";
 import PlaylistContext from "../../contexts/PlaylistContext";
-import getImageUrl from "../../utils/getImgUrl";
+import getFileUrl from "../../utils/getFileUrl";
 import ModalSaveSong from "../Modais/ModalSaveSong";
 import {  UseUserPlaylistContext } from "../../contexts/UserPlaylistsContext";
 
@@ -150,7 +150,7 @@ function Player() {
         <div className="h-10">
           <img
             className="h-full rounded-md"
-            src={getImageUrl(currentSong.cover_image || "")}
+            src={getFileUrl(currentSong.cover_image || "")}
             alt=""
           />
         </div>
@@ -230,7 +230,7 @@ function Player() {
           </div>
           <audio
             ref={audioRef}
-            src="https://cdnt-preview.dzcdn.net/api/1/1/7/c/1/0/7c1d95d2fe6ad479f66d912db049df50.mp3?hdnea=exp=1795820649~acl=/api/1/1/7/c/1/0/7c1d95d2fe6ad479f66d912db049df50.mp3*~data=user_id=0,application_id=42~hmac=d8545b25136ec5f134d840761e55e5989056b04e3dd4a3984c3b7a622fce8485"
+            src={getFileUrl(currentSong.audio_path || "")}
           ></audio>
         </div>
       </div>
